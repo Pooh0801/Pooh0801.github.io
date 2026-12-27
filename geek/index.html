@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SELLER_OPS // Listing Kit &amp; Packaging Kit 参数化工具包</title>
+  <meta name="description" content="面向理性卖家的上架规格与包材成本核算系统：Listing Kit ($7.99)、Packaging Kit ($9.99)、全栈组合 Bundle ($13.99)，内置沙盒试算演示与免费计算器入口。">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM — 高级极客版（深色终端窗口 + 太空舱仪表盘）
+       沙箱与渐进增强兼容：不声明 :root 变量（绑定于 .page-shell 并设字面深空底色），
+       不在 html/body 设置 overflow-x:hidden 或视口相对高度，杜绝自适应 iframe 塌陷。
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #090D12;
+      color: #E6EDF3;
+      font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      --bg-void: #090D12;
+      --bg-panel: #101720;
+      --bg-panel-hi: #151F2C;
+      --bg-terminal: #0B1017;
+      --border-grid: #1E2C3C;
+      --border-line: #2D425A;
+      --cyan-main: #38BDF8;
+      --cyan-hover: #7DD3FC;
+      --cyan-active: #0284C7;
+      --cyan-tint: rgba(56, 189, 248, 0.13);
+      --green-led: #10B981;
+      --green-tint: rgba(16, 185, 129, 0.14);
+      --amber-led: #F59E0B;
+      --amber-hover: #FBBF24;
+      --amber-active: #D97706;
+      --amber-tint: rgba(245, 158, 11, 0.14);
+      --text-hi: #E6EDF3;
+      --text-mid: #9DB0C5;
+      --text-low: #637891;
+      --radius-panel: 6px;
+      --radius-ctrl: 4px;
+
+      display: block;
+      width: 100%;
+      overflow-x: clip;
+      background-color: #090D12;
+      background-image:
+        linear-gradient(rgba(30, 44, 60, 0.36) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 44, 60, 0.36) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #E6EDF3;
+    }
+
+    h1, h2, h3, p, ul, li {
+      margin: 0;
+      padding: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background-color: #38BDF8;
+      color: #050C14;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      z-index: 200;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      box-shadow: 0 0 0 2px #090D12, 0 0 0 4px #38BDF8;
+      outline: none;
+    }
+
+    .page-shell a:focus-visible,
+    .page-shell button:focus-visible,
+    .page-shell input:focus-visible,
+    .page-shell summary:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #090D12, 0 0 0 4px #38BDF8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 顶部状态灯遥测栏 */
+    .telemetry-bar {
+      background-color: #06090D;
+      border-bottom: 1px solid #1E2C3C;
+      padding: 7px 0;
+      font-size: 0.76rem;
+      color: #637891;
+    }
+
+    .telemetry-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .led-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .led-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #9DB0C5;
+    }
+
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10B981;
+      box-shadow: 0 0 8px #10B981;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .led.cyan { background-color: #38BDF8; box-shadow: 0 0 8px #38BDF8; }
+    .led.amber { background-color: #F59E0B; box-shadow: 0 0 8px #F59E0B; }
+
+    /* 导航栏（正常文档流，避免沙箱吸顶遮挡） */
+    .site-header {
+      background-color: #090D12;
+      border-bottom: 1px solid #2D425A;
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sys-logo {
+      color: #E6EDF3;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.03em;
+      padding: 4px 6px;
+      border-radius: 4px;
+    }
+
+    .br { color: #38BDF8; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #9DB0C5;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover {
+      color: #38BDF8;
+      border-color: #2D425A;
+      background-color: #101720;
+    }
+
+    .nav-link:active {
+      transform: translateY(1px);
+    }
+
+    .nav-link-sim {
+      color: #10B981;
+      border-color: rgba(16, 185, 129, 0.45);
+      background-color: rgba(16, 185, 129, 0.14);
+      font-weight: 700;
+    }
+
+    .nav-link-sim:hover {
+      color: #34D399;
+      border-color: #10B981;
+      background-color: rgba(16, 185, 129, 0.22);
+    }
+
+    /* 统一指令按钮（完整 hover / focus-visible / active 三态机械反馈） */
+    .cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 11px 22px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #2D425A;
+      transition:
+        transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 140ms ease,
+        background-color 140ms ease,
+        border-color 140ms ease,
+        color 140ms ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    .cmd-btn-cyan {
+      background-color: #38BDF8;
+      color: #05101A;
+      border-color: #38BDF8;
+    }
+
+    .cmd-btn-cyan:hover {
+      background-color: #7DD3FC;
+      border-color: #7DD3FC;
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .cmd-btn-cyan:active {
+      background-color: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .cmd-btn-amber {
+      background-color: #F59E0B;
+      color: #140B00;
+      border-color: #F59E0B;
+    }
+
+    .cmd-btn-amber:hover {
+      background-color: #FBBF24;
+      border-color: #FBBF24;
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.22);
+    }
+
+    .cmd-btn-amber:active {
+      background-color: #D97706;
+      border-color: #D97706;
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .cmd-btn-ghost {
+      background-color: #101720;
+      color: #E6EDF3;
+      border-color: #2D425A;
+    }
+
+    .cmd-btn-ghost:hover {
+      background-color: #151F2C;
+      border-color: #38BDF8;
+      color: #38BDF8;
+      transform: translateY(-1px);
+    }
+
+    .cmd-btn-ghost:active {
+      background-color: #0B1017;
+      transform: translateY(1px);
+    }
+
+    /* 首屏 Hero */
+    .hero {
+      padding: 56px 0 74px;
+      border-bottom: 1px solid #1E2C3C;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      background-color: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 4px;
+      color: #38BDF8;
+      font-size: 0.78rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.56rem, 3.2vw, 2.38rem);
+      line-height: 1.32;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+      color: #E6EDF3;
+    }
+
+    .hero-sub {
+      color: #9DB0C5;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      border-top: 1px solid #1E2C3C;
+      padding-top: 16px;
+    }
+
+    .readout-cell {
+      background-color: #101720;
+      border: 1px solid #1E2C3C;
+      border-radius: 4px;
+      padding: 9px 11px;
+    }
+
+    .readout-cell .k {
+      display: block;
+      font-size: 0.71rem;
+      color: #637891;
+      margin-bottom: 2px;
+    }
+
+    .readout-cell .v {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #E6EDF3;
+    }
+
+    /* 终端窗口 + 太空舱仪表盘面板 */
+    .cockpit-window {
+      background-color: #0B1017;
+      border: 1px solid #2D425A;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      transition: border-color 200ms ease;
+    }
+
+    .cockpit-window:hover {
+      border-color: #38BDF8;
+    }
+
+    .term-titlebar {
+      background-color: #16202E;
+      border-bottom: 1px solid #2D425A;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #9DB0C5;
+      gap: 8px;
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .term-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .term-dots span:nth-child(1) { background-color: #EF4444; }
+    .term-dots span:nth-child(2) { background-color: #F59E0B; }
+    .term-dots span:nth-child(3) { background-color: #10B981; }
+
+    .term-stdout {
+      padding: 14px 16px;
+      font-size: 0.8rem;
+      border-bottom: 1px solid #1E2C3C;
+      background-color: #080C12;
+    }
+
+    .stdout-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+      color: #9DB0C5;
+    }
+
+    .stdout-row:last-child { margin-bottom: 0; }
+    .st-ok { color: #10B981; font-weight: 700; white-space: nowrap; }
+    .st-info { color: #38BDF8; font-weight: 700; white-space: nowrap; }
+    .st-warn { color: #F59E0B; font-weight: 700; white-space: nowrap; }
+
+    .hud-canvas {
+      padding: 14px;
+      background-color: #101720;
+    }
+
+    .hud-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 通用区块 */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid #1E2C3C;
+    }
+
+    .sec-header {
+      margin-bottom: 38px;
+      max-width: 760px;
+    }
+
+    .sec-tag {
+      color: #38BDF8;
+      font-size: 0.81rem;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      color: #E6EDF3;
+    }
+
+    .sec-header p {
+      color: #9DB0C5;
+      font-size: 0.93rem;
+    }
+
+    /* 痛点诊断面板 */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .diag-card {
+      background-color: #101720;
+      border: 1px solid #1E2C3C;
+      border-top: 2px solid #F59E0B;
+      border-radius: 6px;
+      padding: 24px 22px;
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+
+    .diag-card:hover {
+      transform: translateY(-3px);
+      border-color: #2D425A;
+      border-top-color: #F59E0B;
+    }
+
+    .err-chip {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #F59E0B;
+      background-color: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .diag-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .diag-card p {
+      font-size: 0.89rem;
+      color: #9DB0C5;
+    }
+
+    /* 模块参数规格表 */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .module-panel {
+      background-color: #101720;
+      border: 1px solid #2D425A;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 200ms ease;
+    }
+
+    .module-panel:hover {
+      border-color: #38BDF8;
+    }
+
+    .module-top {
+      background-color: #151F2C;
+      border-bottom: 1px solid #2D425A;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mod-code {
+      font-size: 0.75rem;
+      color: #38BDF8;
+      display: block;
+    }
+
+    .mod-name {
+      font-size: 1.24rem;
+      font-weight: 700;
+    }
+
+    .mod-price-badge {
+      background-color: #0B1017;
+      border: 1px solid #2D425A;
+      padding: 5px 12px;
+      border-radius: 4px;
+      color: #10B981;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .module-content {
+      padding: 22px;
+    }
+
+    .module-summary {
+      font-size: 0.9rem;
+      color: #9DB0C5;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #1E2C3C;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .spec-list li {
+      background-color: #0B1017;
+      border: 1px solid #1E2C3C;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #9DB0C5;
+    }
+
+    .spec-id {
+      display: block;
+      color: #38BDF8;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 3px;
+    }
+
+    /* 内置免费计算器小互动演示 */
+    .sim-console {
+      background-color: #101720;
+      border: 1px solid #38BDF8;
+      border-radius: 6px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .sim-console-bar {
+      background-color: #142030;
+      border-bottom: 1px solid #2D425A;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-title-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #10B981;
+      font-weight: 700;
+    }
+
+    .sim-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-preset-btn {
+      background-color: #0B1017;
+      color: #9DB0C5;
+      border: 1px solid #2D425A;
+      border-radius: 4px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .sim-preset-btn:hover {
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+
+    .sim-preset-btn:active {
+      transform: translateY(1px);
+    }
+
+    .sim-preset-btn.is-active {
+      background-color: rgba(56, 189, 248, 0.14);
+      border-color: #38BDF8;
+      color: #38BDF8;
+      font-weight: 700;
+    }
+
+    .sim-body {
+      padding: 26px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .sim-inputs {
+      background-color: #0B1017;
+      border: 1px solid #1E2C3C;
+      border-radius: 4px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .param-field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: #E6EDF3;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .param-code {
+      color: #38BDF8;
+      font-weight: 700;
+    }
+
+    .param-unit {
+      font-size: 0.74rem;
+      color: #637891;
+    }
+
+    .term-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .term-prefix {
+      position: absolute;
+      left: 12px;
+      color: #38BDF8;
+      font-size: 0.88rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .term-input {
+      width: 100%;
+      min-height: 44px;
+      background-color: #070B10;
+      border: 1px solid #2D425A;
+      border-radius: 4px;
+      color: #E6EDF3;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 9px 12px 9px 30px;
+    }
+
+    .term-input.no-prefix {
+      padding-left: 12px;
+    }
+
+    .term-input:hover {
+      border-color: #38BDF8;
+    }
+
+    .sim-telemetry-out {
+      background-color: #0B1017;
+      border: 1px solid #2D425A;
+      border-radius: 4px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .telemetry-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-box {
+      background-color: #101720;
+      border: 1px solid #1E2C3C;
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+
+    .metric-box.amber-box {
+      grid-column: 1 / -1;
+      border-color: rgba(245, 158, 11, 0.45);
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+
+    .m-key {
+      display: block;
+      font-size: 0.75rem;
+      color: #637891;
+      margin-bottom: 4px;
+    }
+
+    .m-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #38BDF8;
+    }
+
+    .amber-box .m-val {
+      color: #F59E0B;
+    }
+
+    .ratio-meter {
+      background-color: #070B10;
+      border: 1px solid #1E2C3C;
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+
+    .ratio-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #9DB0C5;
+      margin-bottom: 6px;
+    }
+
+    .ratio-track {
+      height: 10px;
+      background-color: #182330;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ratio-seg-base {
+      background-color: #38BDF8;
+      height: 100%;
+      transition: width 200ms ease;
+    }
+
+    .ratio-seg-drift {
+      background-color: #F59E0B;
+      height: 100%;
+      transition: width 200ms ease;
+    }
+
+    .sim-disclaimer {
+      font-size: 0.78rem;
+      color: #637891;
+      line-height: 1.55;
+      border-left: 2px solid #2D425A;
+      padding-left: 10px;
+    }
+
+    .sim-footer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 三档定价矩阵 */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .tier-card {
+      background-color: #101720;
+      border: 1px solid #2D425A;
+      border-radius: 6px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .tier-card:hover,
+    .tier-card:focus-within {
+      transform: translateY(-4px);
+      border-color: #38BDF8;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    }
+
+    .tier-card.tier-bundle {
+      background-color: #131D2B;
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.16);
+    }
+
+    .tier-card.tier-bundle:hover,
+    .tier-card.tier-bundle:focus-within {
+      transform: translateY(-6px);
+      border-color: #FBBF24;
+      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.22);
+    }
+
+    .bundle-badge {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background-color: #F59E0B;
+      color: #140B00;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .tier-id {
+      font-size: 0.77rem;
+      color: #637891;
+      margin-bottom: 6px;
+    }
+
+    .tier-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .tier-price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1E2C3C;
+    }
+
+    .tier-amount {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #38BDF8;
+    }
+
+    .tier-bundle .tier-amount {
+      color: #F59E0B;
+    }
+
+    .tier-unit {
+      font-size: 0.81rem;
+      color: #637891;
+    }
+
+    .bundle-delta {
+      background-color: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: #FCD34D;
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tier-summary {
+      font-size: 0.89rem;
+      color: #9DB0C5;
+      margin-bottom: 18px;
+    }
+
+    .tier-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 26px;
+      font-size: 0.87rem;
+      color: #9DB0C5;
+    }
+
+    .tier-list li::before {
+      content: "[+] ";
+      color: #10B981;
+      font-weight: 700;
+    }
+
+    .tier-card .cmd-btn {
+      width: 100%;
+    }
+
+    /* 终端节点手风琴 FAQ */
+    .faq-stack {
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-node {
+      background-color: #101720;
+      border: 1px solid #1E2C3C;
+      border-radius: 4px;
+    }
+
+    details.faq-node:hover {
+      border-color: #2D425A;
+    }
+
+    details.faq-node[open] {
+      border-color: #38BDF8;
+      background-color: #111A25;
+    }
+
+    details.faq-node summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 4px;
+    }
+
+    details.faq-node summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-state::before {
+      content: "[+ EXPAND]";
+      color: #38BDF8;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    details.faq-node[open] .faq-state::before {
+      content: "[- COLLAPSE]";
+      color: #F59E0B;
+    }
+
+    .faq-body {
+      padding: 0 20px 18px;
+      color: #9DB0C5;
+      font-size: 0.89rem;
+    }
+
+    .faq-body-inner {
+      padding-top: 12px;
+      border-top: 1px dashed #1E2C3C;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      padding: 38px 0 48px;
+      background-color: #06090D;
+      font-size: 0.82rem;
+      color: #637891;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      max-width: 580px;
+      margin-top: 8px;
+      line-height: 1.65;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #9DB0C5;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .footer-links a:hover {
+      color: #38BDF8;
+      background-color: #101720;
+    }
+
+    /* 弹窗默认彻底 display:none + [hidden] */
+    .term-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .term-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(4, 7, 11, 0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .term-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .term-modal {
+      background-color: #0B1017;
+      border: 1px solid #38BDF8;
+      border-radius: 6px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7);
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .term-modal-body {
+      padding: 22px 20px 20px;
+    }
+
+    .term-modal-body h3 {
+      font-size: 1.06rem;
+      margin-bottom: 10px;
+      color: #E6EDF3;
+    }
+
+    .term-modal-body p {
+      font-size: 0.87rem;
+      color: #9DB0C5;
+      margin-bottom: 14px;
+    }
+
+    .term-code-out {
+      display: block;
+      background-color: #06090D;
+      border: 1px solid #2D425A;
+      color: #F59E0B;
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      word-break: break-all;
+      margin-bottom: 18px;
+    }
+
+    .term-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid,
+      .diag-grid,
+      .modules-grid,
+      .sim-body,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 手机端紧凑顶栏与首屏优化：确保 390x844 首屏同时呈现标题、双按钮、三项读数与终端顶栏 */
+    @media (max-width: 600px) {
+      .telemetry-extra,
+      .telemetry-right {
+        display: none;
+      }
+
+      .telemetry-bar {
+        padding: 5px 0;
+        font-size: 0.72rem;
+      }
+
+      .led-group {
+        gap: 12px;
+      }
+
+      .site-header {
+        padding: 9px 0;
+      }
+
+      .nav-inner {
+        gap: 6px;
+      }
+
+      .sys-logo {
+        font-size: 0.88rem;
+        padding: 2px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 4px;
+        justify-content: space-between;
+      }
+
+      .nav-link {
+        font-size: 0.73rem;
+        padding: 4px 6px;
+      }
+
+      .hero {
+        padding: 22px 0 36px;
+      }
+
+      .hero-grid {
+        gap: 20px;
+      }
+
+      .code-badge {
+        font-size: 0.71rem;
+        padding: 3px 9px;
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        font-size: 1.44rem;
+        line-height: 1.34;
+        margin-bottom: 10px;
+      }
+
+      .hero-sub {
+        font-size: 0.88rem;
+        line-height: 1.62;
+        margin-bottom: 16px;
+      }
+
+      .hero-actions {
+        gap: 9px;
+        margin-bottom: 14px;
+      }
+
+      .hero-actions .cmd-btn,
+      .sim-footer-cta .cmd-btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 16px;
+      }
+
+      .readout-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding-top: 12px;
+      }
+
+      .readout-cell {
+        padding: 7px 8px;
+      }
+
+      .readout-cell .k {
+        font-size: 0.63rem;
+      }
+
+      .readout-cell .v {
+        font-size: 0.74rem;
+      }
+
+      .telemetry-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 46px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" lang="zh-CN">
+    <a href="#main-content" class="skip-link">[SKIP_TO_MAIN_CONTENT]</a>
+
+    <div class="telemetry-bar">
+      <div class="container telemetry-inner">
+        <div class="led-group">
+          <span class="led-tag"><span class="led"></span>SYS_STATE: NOMINAL</span>
+          <span class="led-tag telemetry-extra"><span class="led cyan"></span>ASSET_MODE: ZERO_EXTERNAL_REQ</span>
+          <span class="led-tag"><span class="led amber"></span>ONE_TIME_LICENSE</span>
+        </div>
+        <div class="telemetry-right">TELEMETRY // SKU_LISTING &amp; PACKAGING_SOP</div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" id="top" class="sys-logo">
+          <span class="br">[</span>SELLER_OPS::CONSOLE<span class="br">]</span>
+        </a>
+        <nav class="nav-links" aria-label="系统模块导航">
+          <a href="#diagnostics" class="nav-link">01_诊断</a>
+          <a href="#modules" class="nav-link">02_模块</a>
+          <a href="#sandbox-sim" class="nav-link">03_沙盒</a>
+          <a href="#pricing" class="nav-link">04_定价</a>
+          <a href="#preflight" class="nav-link">05_须知</a>
+          <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+          <a href="https://pooh0801.github.io/calculator.html" class="nav-link nav-link-sim" data-target-name="完整版免费计算器">&gt;_ 免费计算器</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 首屏 Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="code-badge">&gt; MODULE_SPEC :: DETERMINISTIC_SELLER_TOOLKIT</div>
+            <h1>
+              像校准太空舱仪表一样，<br>
+              把上架参数与单件包材成本算到小数点后两位
+            </h1>
+            <p class="hero-sub">
+              告别拍脑袋定价与经验主义打包。用标准化 SOP 检核清单与结构化成本矩阵，把 SKU 图文规格、计泡运费档位与耗材损耗收敛为可复用的确定性系统。
+            </p>
+            <div class="hero-actions">
+              <a href="#pricing" class="cmd-btn cmd-btn-cyan">[ 查看三档部署方案 ]</a>
+              <a href="#sandbox-sim" class="cmd-btn cmd-btn-ghost">[ 页内沙盒即时试算 ]</a>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-cell">
+                <span class="k">FORMAT</span>
+                <span class="v">本地表格/文档</span>
+              </div>
+              <div class="readout-cell">
+                <span class="k">SUBSCRIPTION</span>
+                <span class="v">$0.00 买断制</span>
+              </div>
+              <div class="readout-cell">
+                <span class="k">CALCULATOR</span>
+                <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+                <a href="https://pooh0801.github.io/calculator.html" data-target-name="完整版免费计算器" style="color: #10B981; font-weight: 700; text-decoration: none;" class="v">&gt;_ 免费试算 →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 终端窗口 + 太空舱仪表盘内联 SVG -->
+          <div class="cockpit-window" aria-label="终端预检输出与太空舱仪表读数面板">
+            <div class="term-titlebar">
+              <div class="term-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span>tty0 // preflight-margin-audit.sh</span>
+              <span>80x24</span>
+            </div>
+            <div class="term-stdout">
+              <div class="stdout-row">
+                <span>$ audit --sku-schema --shotlist</span>
+                <span class="st-ok">[15/15 PASS]</span>
+              </div>
+              <div class="stdout-row">
+                <span>$ calc --box 26x18x12cm --dim 6000</span>
+                <span class="st-info">[VOL: 0.94kg]</span>
+              </div>
+              <div class="stdout-row">
+                <span>$ check --bom (carton+liner+card)</span>
+                <span class="st-warn">[BOM_TRACKED]</span>
+              </div>
+            </div>
+            <div class="hud-canvas">
+              <svg class="hud-svg" viewBox="0 0 460 244" role="img" aria-label="太空舱仪表盘：左侧为成本构成环形罗盘，右侧为规格完整性与体积重阈值负载条">
+                <rect x="4" y="4" width="452" height="236" rx="4" fill="#090E15" stroke="#223246" stroke-width="1.5" />
+                <line x1="226" y1="16" x2="226" y2="228" stroke="#1E2C3C" stroke-dasharray="4 4" />
+                <path d="M16 22 H24 M20 18 V26" stroke="#38BDF8" stroke-width="1.2" />
+                <path d="M436 22 H444 M440 18 V26" stroke="#38BDF8" stroke-width="1.2" />
+                <path d="M16 222 H24 M20 218 V226" stroke="#38BDF8" stroke-width="1.2" />
+                <path d="M436 222 H444 M440 218 V226" stroke="#38BDF8" stroke-width="1.2" />
+
+                <text x="28" y="34" fill="#637891" font-size="10" font-family="monospace">GAUGE_01 // COST_TELEMETRY</text>
+                <circle cx="114" cy="132" r="66" fill="none" stroke="#1A2838" stroke-width="10" />
+                <circle cx="114" cy="132" r="66" fill="none" stroke="#38BDF8" stroke-width="10" stroke-dasharray="185 240" stroke-dashoffset="35" />
+                <circle cx="114" cy="132" r="66" fill="none" stroke="#F59E0B" stroke-width="10" stroke-dasharray="72 355" stroke-dashoffset="-155" />
+                <circle cx="114" cy="132" r="50" fill="none" stroke="#2A3E55" stroke-width="1" stroke-dasharray="3 4" />
+                <line x1="114" y1="95" x2="114" y2="107" stroke="#38BDF8" stroke-width="1.2" />
+                <line x1="114" y1="157" x2="114" y2="169" stroke="#38BDF8" stroke-width="1.2" />
+                <line x1="77" y1="132" x2="89" y2="132" stroke="#38BDF8" stroke-width="1.2" />
+                <line x1="139" y1="132" x2="151" y2="132" stroke="#38BDF8" stroke-width="1.2" />
+                <text x="114" y="129" text-anchor="middle" fill="#E6EDF3" font-size="13" font-weight="700" font-family="monospace">SYNCED</text>
+                <text x="114" y="145" text-anchor="middle" fill="#10B981" font-size="10" font-family="monospace">SOP_READY</text>
+
+                <text x="244" y="34" fill="#637891" font-size="10" font-family="monospace">GAUGE_02 // CHANNEL_READOUT</text>
+                <text x="244" y="62" fill="#9DB0C5" font-size="10.5" font-family="monospace">LISTING_SCHEMA_CHECK</text>
+                <rect x="244" y="70" width="188" height="10" rx="2" fill="#15202D" stroke="#253649" />
+                <rect x="246" y="72" width="184" height="6" rx="1" fill="#38BDF8" />
+
+                <text x="244" y="103" fill="#9DB0C5" font-size="10.5" font-family="monospace">PACKAGING_BOM_PRECISION</text>
+                <rect x="244" y="111" width="188" height="10" rx="2" fill="#15202D" stroke="#253649" />
+                <rect x="246" y="113" width="168" height="6" rx="1" fill="#10B981" />
+
+                <text x="244" y="144" fill="#9DB0C5" font-size="10.5" font-family="monospace">VOLUMETRIC_TIER_GUARD</text>
+                <rect x="244" y="152" width="188" height="10" rx="2" fill="#15202D" stroke="#253649" />
+                <rect x="246" y="154" width="144" height="6" rx="1" fill="#F59E0B" />
+
+                <g transform="translate(244, 182)">
+                  <rect x="0" y="0" width="88" height="34" rx="3" fill="#101823" stroke="#25374B" />
+                  <circle cx="14" cy="17" r="4" fill="#10B981" />
+                  <text x="25" y="21" fill="#E6EDF3" font-size="10" font-family="monospace">SKU_SOP</text>
+                  <rect x="100" y="0" width="88" height="34" rx="3" fill="#101823" stroke="#25374B" />
+                  <circle cx="114" cy="17" r="4" fill="#10B981" />
+                  <text x="125" y="21" fill="#E6EDF3" font-size="10" font-family="monospace">PKG_BOM</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 痛点区 -->
+      <section id="diagnostics">
+        <div class="container">
+          <div class="sec-header">
+            <span class="sec-tag">// SECTION_01 :: BOTTLENECK_DIAGNOSTICS</span>
+            <h2>未经结构化管理的店铺链路，通常存在三类隐性损耗</h2>
+            <p>当商品上架与打包出货依赖临场记忆而非固定协议时，返工工时与成本误差会随 SKU 数量放大。</p>
+          </div>
+
+          <div class="diag-grid">
+            <article class="diag-card">
+              <span class="err-chip">ERR_01 :: SPEC_OMISSION</span>
+              <h3>上架字段缺少统一 Schema</h3>
+              <p>每次发品都临时组织标题词序、拍摄角度与详情参数；漏标尺寸公差、材质边界或发货时效，直接推高售前重复问答成本。</p>
+            </article>
+
+            <article class="diag-card">
+              <span class="err-chip">ERR_02 :: MARGIN_DRIFT</span>
+              <h3>单件包材与计泡运费核算失真</h3>
+              <p>只按采购价加固定比例定价，忽略外箱尺寸触发体积重跳档，以及缓冲内衬、胶带、贴纸、说明卡分摊后的真实单件 BOM 成本。</p>
+            </article>
+
+            <article class="diag-card">
+              <span class="err-chip">ERR_03 :: DISPATCH_FAULT</span>
+              <h3>打包台缺少防呆校验 SOP</h3>
+              <p>多规格 SKU 并行出货时没有箱型映射表与出库核对序列，易出现箱体冗余浪费填充物、缓冲不足导致破损或漏塞配件卡片。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模块参数拆解 -->
+      <section id="modules">
+        <div class="container">
+          <div class="sec-header">
+            <span class="sec-tag">// SECTION_02 :: SYSTEM_PAYLOAD_SPEC</span>
+            <h2>两套标准化业务模块，覆盖从页面构建到物理出库</h2>
+            <p>下载后直接在本地表格与文档软件中录入自身参数即可运行，公式完全透明可见。</p>
+          </div>
+
+          <div class="modules-grid">
+            <div class="module-panel">
+              <div class="module-top">
+                <div>
+                  <span class="mod-code">MODULE_A // FRONTEND_SPEC</span>
+                  <h3 class="mod-name">Listing Kit</h3>
+                </div>
+                <span class="mod-price-badge">$7.99</span>
+              </div>
+              <div class="module-content">
+                <p class="module-summary">标准化新品上架准备流程，确保商品图文信息密度完整、参数口径一致，并与平台基础扣点表对齐。</p>
+                <ul class="spec-list">
+                  <li>
+                    <span class="spec-id">01. TITLE_AND_SELLING_POINTS_MATRIX</span>
+                    商品标题与卖点拆解表：按核心规格、场景与差异点结构化组织字段，剔除无效堆砌。
+                  </li>
+                  <li>
+                    <span class="spec-id">02. VISUAL_ASSET_SHOTLIST</span>
+                    主图/附图拍摄检核表：定义首图主体占比、微距细节、尺寸参照图与交付全貌图清单。
+                  </li>
+                  <li>
+                    <span class="spec-id">03. DETAIL_PAGE_COPY_BLOCKS</span>
+                    详情页模块化文案框架：内置规格参数表、使用须知、发货周期及退换边界说明模板。
+                  </li>
+                  <li>
+                    <span class="spec-id">04. PRE_LAUNCH_15_CHECKLIST &amp; BASE_PRICING</span>
+                    上架前 15 项防漏自检 SOP（SKU 编码、库存、属性核对）与平台基础费率定价核算表。
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="module-panel">
+              <div class="module-top">
+                <div>
+                  <span class="mod-code">MODULE_B // FULFILLMENT_BOM</span>
+                  <h3 class="mod-name">Packaging Kit</h3>
+                </div>
+                <span class="mod-price-badge">$9.99</span>
+              </div>
+              <div class="module-content">
+                <p class="module-summary">建立实物商品的包材物料清单（BOM）、实重/体积重运费临界测算与标准化打包工作台防呆流程。</p>
+                <ul class="spec-list">
+                  <li>
+                    <span class="spec-id">01. BOX_AND_CUSHION_MAPPING</span>
+                    包材选型与尺寸匹配矩阵：按商品体积与抗压要求匹配外箱、缓冲内衬与封箱耗材规格。
+                  </li>
+                  <li>
+                    <span class="spec-id">02. UNIT_PACKAGING_BOM_SHEET</span>
+                    单件包材全量成本拆解表：精确折算外箱、气泡膜、防尘袋、胶带、贴纸与说明卡单次成本。
+                  </li>
+                  <li>
+                    <span class="spec-id">03. ACTUAL_VS_VOLUMETRIC_FREIGHT_CALC</span>
+                    实重与体积重（计泡系数）对比测算表：识别触发运费跨档的临界箱体尺寸，压缩无效体积。
+                  </li>
+                  <li>
+                    <span class="spec-id">04. PACKING_SOP_AND_INSERT_CARDS</span>
+                    打包工作台出库防呆核对卡，附简洁克制的开箱说明卡与售后指引通用文案框架。
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 内置免费计算器小互动演示 + 正式免费计算器入口 -->
+      <section id="sandbox-sim">
+        <div class="container">
+          <div class="sec-header">
+            <span class="sec-tag">// SECTION_03 :: SANDBOX_COST_SIMULATOR</span>
+            <h2>先在沙盒里跑一遍你的履约成本参数，再决定是否部署</h2>
+            <p>调整下方批次单量与包材耗材参数，实时观测隐性 BOM 损耗占比；如需完整计泡与毛利推演，可跳转完整版免费计算器。</p>
+          </div>
+
+          <div class="sim-console">
+            <div class="sim-console-bar">
+              <div class="sim-title-cluster">
+                <span class="led"></span>
+                <span>SIM_ENGINE :: FULFILLMENT_BOM_ESTIMATOR (DEMO)</span>
+              </div>
+              <div class="sim-presets" role="group" aria-label="预设批次负载">
+                <button type="button" class="sim-preset-btn" data-qty="50" data-base="3.50" data-drift="0.60">[LOAD: 50单/月]</button>
+                <button type="button" class="sim-preset-btn is-active" data-qty="150" data-base="3.80" data-drift="0.85">[LOAD: 150单/月]</button>
+                <button type="button" class="sim-preset-btn" data-qty="400" data-base="3.40" data-drift="0.95">[LOAD: 400单/月]</button>
+              </div>
+            </div>
+
+            <div class="sim-body">
+              <div class="sim-inputs">
+                <div class="param-field">
+                  <label for="geek-qty">
+                    <span><span class="param-code">PARAM_01</span> 月出货包裹批次</span>
+                    <span class="param-unit">UNIT: ORDERS/MO</span>
+                  </label>
+                  <div class="term-input-wrap">
+                    <input id="geek-qty" class="term-input no-prefix" type="number" min="1" max="100000" step="1" value="150" inputmode="numeric">
+                  </div>
+                </div>
+
+                <div class="param-field">
+                  <label for="geek-base">
+                    <span><span class="param-code">PARAM_02</span> 单件显性外箱 + 基础运费</span>
+                    <span class="param-unit">UNIT: USD/ORDER</span>
+                  </label>
+                  <div class="term-input-wrap">
+                    <span class="term-prefix">$</span>
+                    <input id="geek-base" class="term-input" type="number" min="0" max="1000" step="0.1" value="3.80" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="param-field">
+                  <label for="geek-drift">
+                    <span><span class="param-code">PARAM_03</span> 单件易漏算耗材 + 计泡溢价</span>
+                    <span class="param-unit">LINER/TAPE/CARD/DIM</span>
+                  </label>
+                  <div class="term-input-wrap">
+                    <span class="term-prefix">$</span>
+                    <input id="geek-drift" class="term-input" type="number" min="0" max="500" step="0.05" value="0.85" inputmode="decimal">
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-telemetry-out" aria-live="polite">
+                <div class="telemetry-metrics">
+                  <div class="metric-box">
+                    <span class="m-key">UNIT_FULFILLMENT_TOTAL</span>
+                    <strong class="m-val" id="geek-out-unit">$4.65</strong>
+                  </div>
+                  <div class="metric-box">
+                    <span class="m-key">MONTHLY_OUTFLOW_EST</span>
+                    <strong class="m-val" id="geek-out-month">$697.50</strong>
+                  </div>
+                  <div class="metric-box amber-box">
+                    <span class="m-key">UNTRACKED_OVERHEAD_DRIFT (每月易漏算耗材与溢价累计)</span>
+                    <strong class="m-val" id="geek-out-drift">$127.50 / 月 (18.3%)</strong>
+                  </div>
+                </div>
+
+                <div class="ratio-meter">
+                  <div class="ratio-head">
+                    <span id="geek-ratio-base-txt">显性成本: 81.7%</span>
+                    <span id="geek-ratio-drift-txt" style="color: #F59E0B;">隐性损耗: 18.3%</span>
+                  </div>
+                  <div class="ratio-track" aria-hidden="true">
+                    <div id="geek-bar-base" class="ratio-seg-base" style="width: 81.7%;"></div>
+                    <div id="geek-bar-drift" class="ratio-seg-drift" style="width: 18.3%;"></div>
+                  </div>
+                </div>
+
+                <p class="sim-disclaimer">
+                  [NOTE] 以上数值为基于输入参数的本地算术估算演示，不含平台佣金、税费与退货损耗，不代表任何经营收益承诺。建议先使用完整版免费计算器试算后再决定是否购买工具包。
+                </p>
+
+                <div class="sim-footer-cta">
+                  <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+                  <a href="https://pooh0801.github.io/calculator.html" class="cmd-btn cmd-btn-cyan" data-target-name="完整版免费计算器">&gt;_ 打开完整版免费计算器</a>
+                  <span style="font-size: 0.78rem; color: #637891;">先免费验证模型 · 再决定是否部署</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三档定价矩阵 -->
+      <section id="pricing">
+        <div class="container">
+          <div class="sec-header">
+            <span class="sec-tag">// SECTION_04 :: DEPLOYMENT_PRICING</span>
+            <h2>三档一次性买断方案，按业务模块装载</h2>
+            <p>无订阅扣费、无席位限制。需要打通“前端定价 ↔ 后端包材运费 BOM”闭环时，推荐部署 Bundle。</p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="tier-card">
+              <div>
+                <div class="tier-id">TIER_01 // SINGLE_MODULE</div>
+                <h3 class="tier-title">Listing Kit</h3>
+                <div class="tier-price-block">
+                  <span class="tier-amount">$7.99</span>
+                  <span class="tier-unit">USD / 一次性买断</span>
+                </div>
+                <p class="tier-summary">适用于无需物理发货，或包材已标准化、仅需固化商品上架检核 SOP 的卖家。</p>
+                <ul class="tier-list">
+                  <li>标题与核心卖点拆解矩阵表</li>
+                  <li>商品主图与细节图拍摄检核清单</li>
+                  <li>详情页模块化参数与条款框架</li>
+                  <li>上架前 15 项自检表与基础费率定价表</li>
+                </ul>
+              </div>
+              <!-- TODO: 上线前请将 https://www.creem.io/product/prod_6ta8MDcEt1xMeCjpKHEjSr 替换为真实 Creem 购买链接 -->
+              <a href="https://www.creem.io/product/prod_6ta8MDcEt1xMeCjpKHEjSr" class="cmd-btn cmd-btn-ghost" data-target-name="Listing Kit ($7.99)">部署 Listing Kit ($7.99)</a>
+            </article>
+
+            <article class="tier-card tier-bundle">
+              <span class="bundle-badge">RECOMMENDED :: FULL_STACK</span>
+              <div>
+                <div class="tier-id">TIER_02 // INTEGRATED_SUITE</div>
+                <h3 class="tier-title">Bundle</h3>
+                <div class="tier-price-block">
+                  <span class="tier-amount">$13.99</span>
+                  <span class="tier-unit">USD / Listing + Packaging</span>
+                </div>
+                <div class="bundle-delta">
+                  组合差价核算：包含两套完整模块，比分别单买（$7.99 + $9.99 = $17.98）少支出 $3.99
+                </div>
+                <p class="tier-summary">打通商品页信息架构、定价扣点与包材 BOM、计泡运费的完整数据闭环，消除前后表格口径不一致。</p>
+                <ul class="tier-list">
+                  <li>完整包含 Listing Kit 全部表格与检核清单</li>
+                  <li>完整包含 Packaging Kit 全部 BOM 与运费表</li>
+                  <li>包材与计泡运费输出可直接回填至定价模型</li>
+                  <li>一次部署全栈模板，避免后续重复迁移数据</li>
+                </ul>
+              </div>
+              <!-- TODO: 上线前请将 https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j 替换为真实 Creem 购买链接 -->
+              <a href="https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j" class="cmd-btn cmd-btn-amber" data-target-name="Bundle ($13.99)">部署 Bundle ($13.99)</a>
+            </article>
+
+            <article class="tier-card">
+              <div>
+                <div class="tier-id">TIER_03 // SINGLE_MODULE</div>
+                <h3 class="tier-title">Packaging Kit</h3>
+                <div class="tier-price-block">
+                  <span class="tier-amount">$9.99</span>
+                  <span class="tier-unit">USD / 一次性买断</span>
+                </div>
+                <p class="tier-summary">适用于商品页已稳定运行，当前重点审计包材 BOM 成本、计泡临界体积与出库防呆流程的卖家。</p>
+                <ul class="tier-list">
+                  <li>包材规格选型与缓冲尺寸匹配表</li>
+                  <li>单件包材全量耗材 BOM 成本拆解表</li>
+                  <li>实重与体积重（计泡）临界运费测算表</li>
+                  <li>标准打包工作台防呆卡与说明卡文案框架</li>
+                </ul>
+              </div>
+              <!-- TODO: 上线前请将 https://www.creem.io/product/prod_349whXgdHCN8UIzcnWJozc 替换为真实 Creem 购买链接 -->
+              <a href="https://www.creem.io/product/prod_349whXgdHCN8UIzcnWJozc" class="cmd-btn cmd-btn-ghost" data-target-name="Packaging Kit ($9.99)">部署 Packaging Kit ($9.99)</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ / 购买前须知 -->
+      <section id="preflight">
+        <div class="container">
+          <div class="sec-header">
+            <span class="sec-tag">// SECTION_05 :: PREFLIGHT_DOCUMENTATION</span>
+            <h2>购买前须知与技术边界说明</h2>
+            <p>支持无 JS 原生展开或键盘 Tab 聚焦回车切换。</p>
+          </div>
+
+          <div class="faq-stack">
+            <details class="faq-node" open>
+              <summary>
+                <span>01. 交付文件是什么格式？是否绑定特定付费软件？</span>
+                <span class="faq-state" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  交付物为标准通用电子表格与结构化文档文件（非实物商品），通过 Creem 支付后即刻下载。兼容 Excel、LibreOffice Calc、Numbers、WPS 与主流在线表格环境，零外部 SaaS 订阅依赖。
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-node">
+              <summary>
+                <span>02. 单模块与 Bundle ($13.99) 的选择逻辑是什么？</span>
+                <span class="faq-state" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  若仅经营纯数字/虚拟品或只需规范上架图文，选 <strong>Listing Kit ($7.99)</strong>；若仅针对实体打包与包材采购做成本拆解，选 <strong>Packaging Kit ($9.99)</strong>；只要涉及“实物商品上架定价 + 打包履约”，<strong>Bundle ($13.99)</strong> 含完整两套模块，比分开单买节省 $3.99。
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-node">
+              <summary>
+                <span>03. 表格公式是否加密或包含宏脚本？能否自行扩展字段？</span>
+                <span class="faq-state" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  零 VBA 宏脚本、零单元格锁定密码。所有计算均使用直观可见的基础算术公式并附字段注释，可根据自身类目自由增删列或接入自有 ERP 导出表。
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-node">
+              <summary>
+                <span>04. 数字交付说明与效用边界声明</span>
+                <span class="faq-state" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  鉴于可复制数字文件的交付特性，下单前请先通过页内沙盒或完整版免费计算器验证核算思路。本工具包用于减少流程遗漏与核算偏差，不对任何店铺的销量、搜索排名或经营收益作承诺。
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong style="color: #E6EDF3;">[SELLER_OPS::CONSOLE] — Listing Kit &amp; Packaging Kit</strong>
+          <p class="footer-note">
+            SYSTEM_NOTE: 本页仪表盘与沙盒计算器均为纯本地内联 SVG/CSS/JS 构建，零外部网络请求；所有读数仅作成本结构推演辅助，不含任何虚构销量或收益数据。
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="#modules">02_模块参数</a>
+          <a href="#sandbox-sim">03_沙盒推演</a>
+          <a href="#pricing">04_部署定价</a>
+          <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+          <a href="https://pooh0801.github.io/calculator.html" data-target-name="完整版免费计算器">&gt;_ 免费计算器</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- 同画风终端弹窗（默认原生 hidden + display:none） -->
+    <div id="term-modal-backdrop" class="term-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="term-modal-heading" aria-hidden="true">
+      <div class="term-modal">
+        <div class="term-titlebar">
+          <div class="term-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>tty-modal // ROUTE_PLACEHOLDER_INSPECTOR</span>
+          <span>[ESC]</span>
+        </div>
+        <div class="term-modal-body">
+          <h3 id="term-modal-heading">路由占位符拦截提示</h3>
+          <p>当前环境为上线前预览模式。该控件已绑定标准占位符，部署生产环境前请在 HTML 源码中将其替换为真实链接：</p>
+          <code id="term-modal-code" class="term-code-out">href="https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j"</code>
+          <div class="term-modal-actions">
+            <button type="button" id="term-modal-close" class="cmd-btn cmd-btn-cyan">[ 确认并返回控制台 ]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var qtyEl = document.getElementById('geek-qty');
+        var baseEl = document.getElementById('geek-base');
+        var driftEl = document.getElementById('geek-drift');
+        var outUnit = document.getElementById('geek-out-unit');
+        var outMonth = document.getElementById('geek-out-month');
+        var outDrift = document.getElementById('geek-out-drift');
+        var txtBase = document.getElementById('geek-ratio-base-txt');
+        var txtDrift = document.getElementById('geek-ratio-drift-txt');
+        var barBase = document.getElementById('geek-bar-base');
+        var barDrift = document.getElementById('geek-bar-drift');
+        var presets = document.querySelectorAll('.sim-preset-btn');
+
+        function safeNum(v, min, max) {
+          var n = parseFloat(v);
+          if (isNaN(n) || n < min) return min;
+          if (n > max) return max;
+          return n;
+        }
+
+        function runSim() {
+          if (!qtyEl || !baseEl || !driftEl || !outUnit || !outMonth || !outDrift) return;
+          var qty = safeNum(qtyEl.value, 0, 500000);
+          var base = safeNum(baseEl.value, 0, 50000);
+          var drift = safeNum(driftEl.value, 0, 50000);
+
+          var unit = base + drift;
+          var month = unit * qty;
+          var driftMonth = drift * qty;
+          var driftPct = unit > 0 ? (drift / unit) * 100 : 0;
+          var basePct = 100 - driftPct;
+
+          outUnit.textContent = '$' + unit.toFixed(2);
+          outMonth.textContent = '$' + month.toFixed(2);
+          outDrift.textContent = '$' + driftMonth.toFixed(2) + ' / 月 (' + driftPct.toFixed(1) + '%)';
+
+          if (txtBase && txtDrift && barBase && barDrift) {
+            txtBase.textContent = '显性成本: ' + basePct.toFixed(1) + '%';
+            txtDrift.textContent = '隐性损耗: ' + driftPct.toFixed(1) + '%';
+            barBase.style.width = basePct.toFixed(1) + '%';
+            barDrift.style.width = driftPct.toFixed(1) + '%';
+          }
+        }
+
+        if (qtyEl && baseEl && driftEl) {
+          [qtyEl, baseEl, driftEl].forEach(function (inp) {
+            inp.addEventListener('input', function () {
+              presets.forEach(function (b) { b.classList.remove('is-active'); });
+              runSim();
+            });
+          });
+
+          presets.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              presets.forEach(function (b) { b.classList.remove('is-active'); });
+              btn.classList.add('is-active');
+              qtyEl.value = btn.getAttribute('data-qty') || '150';
+              baseEl.value = btn.getAttribute('data-base') || '3.80';
+              driftEl.value = btn.getAttribute('data-drift') || '0.85';
+              runSim();
+            });
+          });
+
+          runSim();
+        }
+
+        var backdrop = document.getElementById('term-modal-backdrop');
+        var heading = document.getElementById('term-modal-heading');
+        var codeOut = document.getElementById('term-modal-code');
+        var closeBtn = document.getElementById('term-modal-close');
+        var opener = null;
+
+        function showModal(name, href, trigger) {
+          if (!backdrop || !heading || !codeOut || !closeBtn) return;
+          opener = trigger;
+          heading.textContent = 'TARGET // ' + (name || 'PLACEHOLDER_ROUTE');
+          codeOut.textContent = 'href="' + href + '"';
+          backdrop.removeAttribute('hidden');
+          backdrop.classList.add('is-open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          closeBtn.focus();
+        }
+
+        function hideModal() {
+          if (!backdrop) return;
+          backdrop.classList.remove('is-open');
+          backdrop.setAttribute('aria-hidden', 'true');
+          backdrop.setAttribute('hidden', '');
+          if (opener && typeof opener.focus === 'function') {
+            opener.focus();
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!target || typeof target.closest !== 'function') return;
+          var a = target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          if (href.indexOf('#CREEM_') === 0 || href === 'https://pooh0801.github.io/calculator.html') {
+            e.preventDefault();
+            showModal(a.getAttribute('data-target-name') || a.textContent.trim(), href, a);
+          }
+        });
+
+        if (closeBtn && backdrop) {
+          closeBtn.addEventListener('click', hideModal);
+          backdrop.addEventListener('click', function (e) {
+            if (e.target === backdrop) hideModal();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+              hideModal();
+            }
+          });
+        }
+      } catch (err) {
+        /* 渐进增强保护 */
+      }
+    })();
+  </script>
+</body>
+</html>

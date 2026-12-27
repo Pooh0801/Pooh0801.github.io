@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云朵小店手帐工具屋 | Listing Kit &amp; Packaging Kit</title>
+  <meta name="description" content="为独立卖家整理的上架与出货包装工具包：Listing Kit ($7.99)、Packaging Kit ($9.99) 与完整组合 Bundle ($13.99)，内置免费试算演示与完整计算器入口。">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM — 可爱版（淡紫 + 奶油色 · 手帐贴纸 / 奶油蛋糕店 / 云朵收纳盒）
+       沙箱与渐进增强兼容：不声明 :root 变量（绑定于 .page-shell 并配字面回退色），
+       不在 html/body 设置 overflow-x:hidden 或视口高度，杜绝自适应 iframe 高度塌陷。
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFDF7;
+      color: #362B45;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      --cream-canvas: #FFFDF7;
+      --cream-surface: #FAF3E3;
+      --cream-elevated: #FFFFFF;
+      --cream-border: #EADBC0;
+      --lavender-tint: #F5EFFD;
+      --lavender-soft: #E6DAF8;
+      --lavender-border: #CEB8F0;
+      --lavender-primary: #6D4CC2;
+      --lavender-hover: #5B3BA8;
+      --lavender-active: #4B2E91;
+      --mint-tint: #E5F5EC;
+      --mint-border: #B6DFC7;
+      --mint-primary: #4E9A74;
+      --mint-hover: #3F8461;
+      --mint-active: #336E50;
+      --butter-sticker: #FFF1C2;
+      --butter-border: #E2C675;
+      --butter-ink: #664F1B;
+      --ink-heading: #362B45;
+      --ink-body: #5B4F6D;
+      --ink-muted: #827596;
+      --radius-card: 28px;
+      --radius-box: 20px;
+      --radius-ctrl: 14px;
+      --radius-pill: 999px;
+      --shadow-rest: 0 10px 26px rgba(96, 70, 148, 0.07);
+      --shadow-hover: 0 16px 36px rgba(96, 70, 148, 0.14);
+      --shadow-featured: 0 18px 40px rgba(109, 76, 194, 0.17);
+      --shadow-btn: 0 8px 18px rgba(109, 76, 194, 0.22);
+      --focus-ring: 0 0 0 3px #FFFDF7, 0 0 0 6px #6D4CC2;
+      --space-section: 68px;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 180ms;
+      --dur-med: 260ms;
+
+      display: block;
+      width: 100%;
+      overflow-x: clip;
+      background-color: #FFFDF7;
+      background-color: var(--cream-canvas, #FFFDF7);
+      color: #362B45;
+      color: var(--ink-heading, #362B45);
+    }
+
+    h1, h2, h3, p, ul, li, figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 无障碍跳转链接 */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: #6D4CC2;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      z-index: 200;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      box-shadow: 0 0 0 3px #FFFDF7, 0 0 0 6px #6D4CC2;
+      outline: none;
+    }
+
+    .page-shell a:focus-visible,
+    .page-shell button:focus-visible,
+    .page-shell input:focus-visible,
+    .page-shell summary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring, 0 0 0 3px #FFFDF7, 0 0 0 6px #6D4CC2);
+    }
+
+    /* 奶油蛋糕店波浪遮阳棚顶栏 */
+    .awning-strip {
+      height: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        #E6DAF8 0px,
+        #E6DAF8 28px,
+        #FAF3E3 28px,
+        #FAF3E3 56px
+      );
+      border-bottom: 2px dashed #CEB8F0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 顶部导航（正常文档流，不遮挡锚点与沙箱首屏） */
+    .site-header {
+      background-color: #FFFDF7;
+      border-bottom: 1.5px solid #EADBC0;
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #362B45;
+      font-weight: 800;
+      font-size: 1.02rem;
+      border-radius: 999px;
+      padding: 4px 8px 4px 4px;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: #E6DAF8;
+      border: 1.5px solid #CEB8F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      color: #5B4F6D;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-item:hover {
+      background: #F5EFFD;
+      color: #6D4CC2;
+    }
+
+    .nav-item:active {
+      transform: scale(0.97);
+    }
+
+    .nav-item-calc {
+      background: #E5F5EC;
+      color: #336E50;
+      border: 1.5px solid #B6DFC7;
+      font-weight: 700;
+    }
+
+    .nav-item-calc:hover {
+      background: #D5EFE1;
+      color: #28593F;
+    }
+
+    /* 统一按钮组件（完整 hover / focus-visible / active 三态） */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition:
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 180ms ease,
+        border-color 180ms ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background-color: #6D4CC2;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(109, 76, 194, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: #5B3BA8;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(109, 76, 194, 0.28);
+    }
+
+    .btn-primary:active {
+      background-color: #4B2E91;
+      transform: translateY(1px) scale(0.985);
+      box-shadow: 0 4px 10px rgba(109, 76, 194, 0.2);
+    }
+
+    .btn-cream {
+      background-color: #FAF3E3;
+      color: #362B45;
+      border-color: #CEB8F0;
+    }
+
+    .btn-cream:hover {
+      background-color: #F5EFFD;
+      border-color: #6D4CC2;
+      color: #6D4CC2;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(96, 70, 148, 0.07);
+    }
+
+    .btn-cream:active {
+      background-color: #E6DAF8;
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .btn-mint {
+      background-color: #4E9A74;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(78, 154, 116, 0.22);
+    }
+
+    .btn-mint:hover {
+      background-color: #3F8461;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(78, 154, 116, 0.3);
+    }
+
+    .btn-mint:active {
+      background-color: #336E50;
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* 手帐贴纸标签 */
+    .sticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 15px;
+      background-color: #FFF1C2;
+      color: #664F1B;
+      border: 1.5px dashed #E2C675;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* 首屏 Hero */
+    .hero {
+      padding: 54px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.58rem);
+      line-height: 1.32;
+      margin: 16px 0;
+      letter-spacing: -0.01em;
+      color: #362B45;
+    }
+
+    .marker-line {
+      background: linear-gradient(transparent 60%, #E6DAF8 60%);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: #5B4F6D;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-foot-note {
+      font-size: 0.87rem;
+      color: #827596;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-calc-inline {
+      color: #6D4CC2;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 首屏插画手帐框 */
+    .hero-art-frame {
+      background: linear-gradient(160deg, #F5EFFD 0%, #FAF3E3 100%);
+      border-radius: 28px;
+      border: 2px solid #E6DAF8;
+      box-shadow: 0 10px 26px rgba(96, 70, 148, 0.08);
+      padding: 22px 18px 16px;
+      position: relative;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+    }
+
+    .hero-art-frame:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(96, 70, 148, 0.14);
+    }
+
+    .washi-strip {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 124px;
+      height: 24px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(206, 184, 240, 0.82),
+        rgba(206, 184, 240, 0.82) 8px,
+        rgba(255, 253, 247, 0.92) 8px,
+        rgba(255, 253, 247, 0.92) 16px
+      );
+      border: 1px solid #CEB8F0;
+      border-radius: 6px;
+    }
+
+    .mascot-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .art-caption {
+      margin-top: 10px;
+      background-color: #FFFFFF;
+      border: 1.5px solid #E6DAF8;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      color: #5B4F6D;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .caption-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .caption-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #4E9A74;
+      display: inline-block;
+    }
+
+    /* 通用区块排版 */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background-color: #F5EFFD;
+      color: #6D4CC2;
+      border: 1.5px solid #E6DAF8;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.42rem, 2.5vw, 1.98rem);
+      line-height: 1.36;
+      margin-bottom: 10px;
+      color: #362B45;
+    }
+
+    .section-header p {
+      color: #5B4F6D;
+      font-size: 0.97rem;
+    }
+
+    /* 痛点区 */
+    .pain-section {
+      background-color: #FAF3E3;
+      border-top: 2px dashed #EADBC0;
+      border-bottom: 2px dashed #EADBC0;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .pain-note {
+      background-color: #FFFFFF;
+      border-radius: 28px;
+      padding: 28px 24px;
+      border: 2px solid #EADBC0;
+      box-shadow: 0 10px 26px rgba(96, 70, 148, 0.06);
+      transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+    }
+
+    .pain-note:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(96, 70, 148, 0.12);
+      border-color: #CEB8F0;
+    }
+
+    .note-tape {
+      width: 74px;
+      height: 18px;
+      border-radius: 5px;
+      margin-bottom: 16px;
+    }
+
+    .note-tape.t1 { background-color: #E6DAF8; transform: rotate(-2.5deg); }
+    .note-tape.t2 { background-color: #FFF1C2; border: 1px dashed #E2C675; transform: rotate(1.8deg); }
+    .note-tape.t3 { background-color: #E5F5EC; border: 1px dashed #B6DFC7; transform: rotate(-1.5deg); }
+
+    .pain-note h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: #362B45;
+    }
+
+    .pain-note p {
+      font-size: 0.94rem;
+      color: #5B4F6D;
+    }
+
+    /* 云朵收纳盒区 */
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .cloud-box {
+      background-color: #FFFFFF;
+      border-radius: 28px;
+      padding: 32px 28px;
+      border: 2px solid #E6DAF8;
+      box-shadow: 0 10px 26px rgba(96, 70, 148, 0.07);
+      background-image: radial-gradient(#F5EFFD 1.4px, transparent 1.4px);
+      background-size: 20px 20px;
+      transition: transform 260ms ease, box-shadow 260ms ease;
+    }
+
+    .cloud-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(96, 70, 148, 0.13);
+    }
+
+    .cloud-box.mint-box {
+      border-color: #B6DFC7;
+      background-image: radial-gradient(#E5F5EC 1.4px, transparent 1.4px);
+    }
+
+    .cloud-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed #E6DAF8;
+    }
+
+    .mint-box .cloud-box-head {
+      border-bottom-color: #B6DFC7;
+    }
+
+    .box-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .box-badge-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background-color: #F5EFFD;
+      border: 1.5px solid #E6DAF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mint-box .box-badge-icon {
+      background-color: #E5F5EC;
+      border-color: #B6DFC7;
+    }
+
+    .price-chip {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: #FAF3E3;
+      border: 1.5px solid #EADBC0;
+      font-weight: 800;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .box-intro {
+      background-color: #FFFDF7;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      color: #5B4F6D;
+      margin-bottom: 18px;
+      border: 1px solid #EADBC0;
+    }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #EADBC0;
+      font-size: 0.93rem;
+    }
+
+    .step-bubble {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #E6DAF8;
+      color: #6D4CC2;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mint-box .step-bubble {
+      background-color: #E5F5EC;
+      color: #336E50;
+    }
+
+    /* 内置免费计算器小互动演示 */
+    .calc-demo-card {
+      background: linear-gradient(145deg, #F5EFFD 0%, #FAF3E3 58%, #E5F5EC 100%);
+      border-radius: 28px;
+      border: 2px solid #CEB8F0;
+      box-shadow: 0 10px 26px rgba(96, 70, 148, 0.07);
+      padding: 36px 32px;
+    }
+
+    .calc-demo-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .calc-demo-header h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      margin: 10px 0 8px;
+      line-height: 1.35;
+    }
+
+    .calc-demo-header p {
+      color: #5B4F6D;
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .preset-chip {
+      background-color: #FFFFFF;
+      color: #5B4F6D;
+      border: 1.5px solid #CEB8F0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+
+    .preset-chip:hover {
+      background-color: #E6DAF8;
+      color: #6D4CC2;
+      transform: translateY(-1px);
+    }
+
+    .preset-chip:active {
+      transform: scale(0.96);
+    }
+
+    .preset-chip.is-active {
+      background-color: #6D4CC2;
+      color: #FFFFFF;
+      border-color: #6D4CC2;
+    }
+
+    .calc-workbench {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .calc-inputs-pane {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      border: 2px solid #EADBC0;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: #362B45;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #827596;
+    }
+
+    .cute-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 14px;
+      font-weight: 800;
+      color: #6D4CC2;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .cute-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px 10px 34px;
+      border-radius: 14px;
+      border: 2px solid #E6DAF8;
+      background-color: #FFFDF7;
+      color: #362B45;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .cute-input.no-prefix {
+      padding-left: 14px;
+    }
+
+    .cute-input:hover {
+      border-color: #CEB8F0;
+    }
+
+    .cute-input:focus-visible {
+      border-color: #6D4CC2;
+      background-color: #FFFFFF;
+    }
+
+    .calc-result-pane {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      border: 2px dashed #CEB8F0;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .result-bubble {
+      background-color: #FFFDF7;
+      border: 1.5px solid #EADBC0;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .result-bubble.highlight-bubble {
+      grid-column: 1 / -1;
+      background-color: #FFF1C2;
+      border-color: #E2C675;
+    }
+
+    .res-label {
+      display: block;
+      font-size: 0.82rem;
+      color: #5B4F6D;
+      margin-bottom: 4px;
+    }
+
+    .res-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #6D4CC2;
+    }
+
+    .highlight-bubble .res-value {
+      color: #664F1B;
+    }
+
+    .demo-disclaimer {
+      font-size: 0.81rem;
+      color: #827596;
+      line-height: 1.55;
+      background-color: #F5EFFD;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .calc-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    /* 三档定价卡 */
+    .pricing-section {
+      background-color: #F5EFFD;
+      border-top: 2px dashed #E6DAF8;
+      border-bottom: 2px dashed #E6DAF8;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background-color: #FFFFFF;
+      border-radius: 28px;
+      padding: 32px 26px;
+      border: 2px solid #EADBC0;
+      box-shadow: 0 10px 26px rgba(96, 70, 148, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+    }
+
+    .price-card:hover,
+    .price-card:focus-within {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(96, 70, 148, 0.14);
+      border-color: #CEB8F0;
+    }
+
+    .price-card.featured {
+      border-color: #6D4CC2;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF6FF 100%);
+      box-shadow: 0 18px 40px rgba(109, 76, 194, 0.17);
+    }
+
+    .price-card.featured:hover,
+    .price-card.featured:focus-within {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 46px rgba(109, 76, 194, 0.22);
+    }
+
+    .featured-tag {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #6D4CC2;
+      color: #FFFFFF;
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(109, 76, 194, 0.25);
+    }
+
+    .plan-kicker {
+      font-size: 0.84rem;
+      color: #827596;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .plan-price .num {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .price-card.featured .plan-price .num {
+      color: #6D4CC2;
+    }
+
+    .plan-price .meta {
+      font-size: 0.86rem;
+      color: #827596;
+    }
+
+    .bundle-math-note {
+      background-color: #FFF1C2;
+      border: 1px dashed #E2C675;
+      color: #664F1B;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .plan-desc {
+      font-size: 0.92rem;
+      color: #5B4F6D;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed #EADBC0;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+      font-size: 0.91rem;
+      color: #5B4F6D;
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .plan-list li::before {
+      content: "✦";
+      color: #6D4CC2;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .price-card .btn {
+      width: 100%;
+    }
+
+    /* FAQ 手风琴 */
+    .faq-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details.faq-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      border: 2px solid #EADBC0;
+      box-shadow: 0 8px 22px rgba(96, 70, 148, 0.06);
+      transition: border-color 180ms ease;
+    }
+
+    details.faq-card:hover {
+      border-color: #CEB8F0;
+    }
+
+    details.faq-card[open] {
+      border-color: #6D4CC2;
+      background-color: #FFFEFB;
+    }
+
+    details.faq-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-radius: 20px;
+    }
+
+    details.faq-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #F5EFFD;
+      border: 1.5px solid #E6DAF8;
+      color: #6D4CC2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    details.faq-card[open] .faq-plus {
+      transform: rotate(45deg);
+      background-color: #6D4CC2;
+      color: #FFFFFF;
+    }
+
+    .faq-body {
+      padding: 0 22px 20px;
+      color: #5B4F6D;
+      font-size: 0.94rem;
+    }
+
+    .faq-body-inner {
+      padding-top: 14px;
+      border-top: 1.5px dashed #EADBC0;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      background-color: #FAF3E3;
+      border-top: 2px dashed #EADBC0;
+      padding: 40px 0 48px;
+      font-size: 0.88rem;
+      color: #5B4F6D;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-disclaimer {
+      max-width: 560px;
+      color: #827596;
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav a {
+      color: #5B4F6D;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .footer-nav a:hover {
+      background-color: #F5EFFD;
+      color: #6D4CC2;
+    }
+
+    /* 弹窗默认彻底 display:none + [hidden]，绝不产生初始全屏合成层遮挡 */
+    .modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(54, 43, 69, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .cute-modal {
+      background-color: #FFFDF7;
+      border: 2.5px solid #CEB8F0;
+      border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(54, 43, 69, 0.25);
+      max-width: 460px;
+      width: 100%;
+      padding: 28px 24px 22px;
+      position: relative;
+    }
+
+    .cute-modal h3 {
+      font-size: 1.18rem;
+      margin: 12px 0 8px;
+    }
+
+    .cute-modal p {
+      font-size: 0.92rem;
+      color: #5B4F6D;
+      margin-bottom: 14px;
+    }
+
+    .modal-code-pill {
+      display: block;
+      background-color: #F5EFFD;
+      border: 1.5px dashed #CEB8F0;
+      color: #6D4CC2;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      word-break: break-all;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 响应式断点 */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .pain-grid,
+      .boxes-grid,
+      .calc-workbench,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        padding: 10px 0;
+      }
+
+      .nav-inner {
+        gap: 8px;
+      }
+
+      .brand-link {
+        font-size: 0.95rem;
+      }
+
+      .nav-menu {
+        width: 100%;
+        gap: 4px;
+        justify-content: space-between;
+      }
+
+      .nav-item {
+        font-size: 0.78rem;
+        padding: 5px 8px;
+      }
+
+      .hero {
+        padding: 22px 0 36px;
+      }
+
+      .hero-grid {
+        gap: 22px;
+      }
+
+      .hero h1 {
+        font-size: 1.58rem;
+        line-height: 1.34;
+        margin: 12px 0;
+      }
+
+      .hero-lead {
+        font-size: 0.94rem;
+        margin-bottom: 16px;
+      }
+
+      .hero-cta-group {
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .hero-cta-group .btn,
+      .calc-cta-bar .btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 20px;
+      }
+
+      .hero-dot-sep {
+        display: none;
+      }
+
+      .hero-foot-note {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 0.82rem;
+      }
+
+      section {
+        padding: 46px 0;
+      }
+
+      .calc-demo-card {
+        padding: 24px 18px;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" lang="zh-CN">
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+    <div class="awning-strip" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-link" id="top">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7 18H17C19.2 18 21 16.3 21 14.2C21 12.3 19.6 10.7 17.7 10.4C17.1 7.9 14.8 6 12 6C9.1 6 6.7 8.1 6.3 10.8C4.4 11.2 3 12.8 3 14.7C3 16.6 4.8 18 7 18Z" fill="#8C6ADE" />
+            </svg>
+          </span>
+          <span>云朵小店手帐工具屋</span>
+        </a>
+        <nav class="nav-menu" aria-label="主导航">
+          <a href="#pain-points" class="nav-item">困扰</a>
+          <a href="#whats-inside" class="nav-item">收纳清单</a>
+          <a href="#calculator-demo" class="nav-item">互动试算</a>
+          <a href="#pricing" class="nav-item">三档方案</a>
+          <a href="#faq" class="nav-item">须知</a>
+          <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+          <a href="https://pooh0801.github.io/calculator.html" class="nav-item nav-item-calc" data-plan-label="免费计算器正式入口">免费计算器</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 首屏 Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="sticker-pill">✦ 奶油手帐式整理 · 给认真经营小店的你</span>
+            <h1>
+              把繁琐的上架和打包，<br>
+              整理成<span class="marker-line">顺手又安心</span>的小店日常
+            </h1>
+            <p class="hero-lead">
+              像翻开一本分好格子的手帐本：从商品图文核对表到出货包材成本账，一步步照着勾选，减少漏项与返工，把精力留给真正喜欢的选品与创作。
+            </p>
+            <div class="hero-cta-group">
+              <a href="#pricing" class="btn btn-primary">查看三档工具包方案</a>
+              <a href="#calculator-demo" class="btn btn-cream">先在页内免费试算一笔</a>
+            </div>
+            <div class="hero-foot-note">
+              <span>即买即用的本地表格与核对清单</span>
+              <span class="hero-dot-sep">·</span>
+              <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+              <a href="https://pooh0801.github.io/calculator.html" class="hero-calc-inline" data-plan-label="免费计算器正式入口">也可直接打开完整版免费计算器 →</a>
+            </div>
+          </div>
+
+          <!-- 原创吉祥物 Dimoo（纯实色矢量路径绘制，零 url(#id) 引用，免疫任何沙箱 base 标签注入） -->
+          <div class="hero-art-frame">
+            <div class="washi-strip" aria-hidden="true"></div>
+            <svg class="mascot-svg" viewBox="0 0 480 370" role="img" aria-label="原创吉祥物 Dimoo：紫色头发、蓝色眼睛、穿绿色太空服的小女孩，站在奶油蛋糕店遮阳棚下整理两只云朵收纳盒与手帐核对贴纸">
+              <!-- 手帐底板 -->
+              <rect x="12" y="12" width="456" height="346" rx="22" fill="#FFF9EC" stroke="#DFCFF5" stroke-width="2" />
+
+              <!-- 奶油蛋糕店扇形遮阳棚 -->
+              <g>
+                <path d="M14 34 C14 20, 26 14, 40 14 L440 14 C454 14, 466 20, 466 34 L466 44 L14 44 Z" fill="#EADDFB" />
+                <circle cx="42" cy="44" r="16" fill="#EADDFB" />
+                <circle cx="74" cy="44" r="16" fill="#FFF2CB" />
+                <circle cx="106" cy="44" r="16" fill="#EADDFB" />
+                <circle cx="138" cy="44" r="16" fill="#FFF2CB" />
+                <circle cx="170" cy="44" r="16" fill="#EADDFB" />
+                <circle cx="202" cy="44" r="16" fill="#FFF2CB" />
+                <circle cx="234" cy="44" r="16" fill="#EADDFB" />
+                <circle cx="266" cy="44" r="16" fill="#FFF2CB" />
+                <circle cx="298" cy="44" r="16" fill="#EADDFB" />
+                <circle cx="330" cy="44" r="16" fill="#FFF2CB" />
+                <circle cx="362" cy="44" r="16" fill="#EADDFB" />
+                <circle cx="394" cy="44" r="16" fill="#FFF2CB" />
+                <circle cx="426" cy="44" r="16" fill="#EADDFB" />
+              </g>
+
+              <!-- 左上：手帐清单贴纸 -->
+              <g transform="translate(28, 72) rotate(-4)">
+                <rect x="0" y="0" width="130" height="110" rx="16" fill="#FFFFFF" stroke="#D9C5F5" stroke-width="2" />
+                <rect x="36" y="-8" width="58" height="14" rx="4" fill="#FFEBA8" />
+                <text x="16" y="28" fill="#6D4CC2" font-size="12" font-weight="700" font-family="sans-serif">上架手帐核对帖</text>
+                <circle cx="22" cy="47" r="5.5" fill="#E3F4EA" stroke="#4E9A74" stroke-width="1.5" />
+                <path d="M19.5 47 L21.4 49 L25 45" stroke="#336E50" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                <rect x="34" y="43" width="76" height="7" rx="3.5" fill="#EFE7FB" />
+                <circle cx="22" cy="68" r="5.5" fill="#E3F4EA" stroke="#4E9A74" stroke-width="1.5" />
+                <path d="M19.5 68 L21.4 70 L25 66" stroke="#336E50" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                <rect x="34" y="64" width="64" height="7" rx="3.5" fill="#EFE7FB" />
+                <circle cx="22" cy="89" r="5.5" fill="#FFF1C2" stroke="#D5B253" stroke-width="1.5" />
+                <rect x="34" y="85" width="70" height="7" rx="3.5" fill="#F9F0D4" />
+              </g>
+
+              <!-- 右上：奶油纸杯蛋糕贴纸 -->
+              <g transform="translate(352, 70) rotate(5)">
+                <rect x="0" y="0" width="96" height="92" rx="18" fill="#FFFFFF" stroke="#EAD8AE" stroke-width="2" />
+                <path d="M30 54 L66 54 L61 74 C60.4 76 58.4 77 56 77 L40 77 C37.6 77 35.6 76 35 74 Z" fill="#E5C8F8" />
+                <line x1="40" y1="56" x2="42" y2="75" stroke="#C5A3E5" stroke-width="1.5" />
+                <line x1="48" y1="56" x2="48" y2="75" stroke="#C5A3E5" stroke-width="1.5" />
+                <line x1="56" y1="56" x2="54" y2="75" stroke="#C5A3E5" stroke-width="1.5" />
+                <path d="M27 54 C24 54, 23 45, 30 43 C31 35, 39 32, 48 33 C57 32, 65 35, 66 43 C73 45, 72 54, 69 54 Z" fill="#FFF6DC" stroke="#E2CA92" stroke-width="1.6" />
+                <circle cx="48" cy="28" r="5" fill="#63B089" />
+              </g>
+
+              <!-- 左下：云朵收纳盒 Listing -->
+              <g transform="translate(26, 226)">
+                <path d="M20 48 C8 48, 2 39, 6 29 C9 21, 18 19, 24 21 C29 10, 44 7, 55 13 C64 7, 81 9, 87 20 C97 19, 106 27, 105 37 C104 44, 98 48, 90 48 Z" fill="#FFFFFF" stroke="#D2BEF2" stroke-width="2" />
+                <rect x="12" y="38" width="96" height="66" rx="16" fill="#FFFFFF" stroke="#D2BEF2" stroke-width="2" />
+                <rect x="24" y="54" width="72" height="22" rx="9" fill="#F2EBFC" />
+                <text x="60" y="69" text-anchor="middle" fill="#6D4CC2" font-size="11" font-weight="700" font-family="sans-serif">Listing Kit</text>
+                <rect x="44" y="84" width="32" height="7" rx="3.5" fill="#E2D3F8" />
+              </g>
+
+              <!-- 右下：云朵收纳盒 Packaging -->
+              <g transform="translate(340, 226)">
+                <path d="M18 48 C8 48, 2 39, 6 29 C9 21, 17 19, 23 21 C28 11, 42 8, 53 14 C62 8, 77 10, 83 20 C93 19, 101 27, 100 37 C99 44, 93 48, 86 48 Z" fill="#FFFFFF" stroke="#B6DFC7" stroke-width="2" />
+                <rect x="10" y="38" width="94" height="66" rx="16" fill="#FFFFFF" stroke="#B6DFC7" stroke-width="2" />
+                <rect x="19" y="54" width="76" height="22" rx="9" fill="#E5F5EC" />
+                <text x="57" y="69" text-anchor="middle" fill="#336E50" font-size="11" font-weight="700" font-family="sans-serif">Packaging Kit</text>
+                <rect x="41" y="84" width="32" height="7" rx="3.5" fill="#C6E7D4" />
+              </g>
+
+              <!-- 原创角色 Dimoo：紫发、蓝眼、穿绿色太空服的小女孩 -->
+              <g transform="translate(158, 64)">
+                <ellipse cx="82" cy="274" rx="54" ry="10" fill="#DDD0F2" opacity="0.65" />
+                <!-- 太空背包与小圆球天线 -->
+                <line x1="118" y1="68" x2="132" y2="44" stroke="#4E9A74" stroke-width="3" stroke-linecap="round" />
+                <circle cx="134" cy="41" r="6" fill="#FFE699" stroke="#4E9A74" stroke-width="2" />
+                <rect x="44" y="138" width="76" height="66" rx="18" fill="#428563" />
+
+                <!-- 双腿与奶油太空靴 -->
+                <rect x="57" y="216" width="20" height="38" rx="9" fill="#5CB086" />
+                <rect x="87" y="216" width="20" height="38" rx="9" fill="#5CB086" />
+                <path d="M51 250 C51 242, 58 238, 67 238 C76 238, 81 242, 81 250 L81 266 C81 269, 78 271, 75 271 L55 271 C52 271, 51 269, 51 266 Z" fill="#FFFDF7" stroke="#3D7C5C" stroke-width="2.2" />
+                <rect x="51" y="264" width="30" height="7" rx="3.5" fill="#5CB086" />
+                <path d="M83 250 C83 242, 88 238, 97 238 C106 238, 113 242, 113 250 L113 266 C113 269, 111 271, 108 271 L88 271 C85 271, 83 269, 83 266 Z" fill="#FFFDF7" stroke="#3D7C5C" stroke-width="2.2" />
+                <rect x="83" y="264" width="30" height="7" rx="3.5" fill="#5CB086" />
+
+                <!-- 绿色太空服衣身与胸前手帐面板 -->
+                <rect x="46" y="138" width="72" height="88" rx="28" fill="#5CB086" stroke="#3D7C5C" stroke-width="2.2" />
+                <rect x="47" y="195" width="70" height="12" rx="5" fill="#FFF8E6" stroke="#3D7C5C" stroke-width="1.8" />
+                <rect x="74" y="193" width="16" height="16" rx="4" fill="#9676E2" stroke="#3D7C5C" stroke-width="1.8" />
+                <rect x="60" y="155" width="44" height="28" rx="9" fill="#FFFDF7" stroke="#3D7C5C" stroke-width="1.8" />
+                <circle cx="71" cy="169" r="4.5" fill="#5CB086" />
+                <circle cx="83" cy="169" r="4.5" fill="#9676E2" />
+                <circle cx="94" cy="169" r="3.5" fill="#F4C768" />
+
+                <!-- 左手挥手 + 右手抱手帐夹板 -->
+                <path d="M48 154 C30 156, 20 142, 18 126" stroke="#5CB086" stroke-width="18" stroke-linecap="round" fill="none" />
+                <circle cx="17" cy="122" r="10" fill="#FFFDF7" stroke="#3D7C5C" stroke-width="2" />
+                <path d="M116 156 C132 162, 138 176, 128 190" stroke="#5CB086" stroke-width="18" stroke-linecap="round" fill="none" />
+                <g transform="translate(106, 162) rotate(10)">
+                  <rect x="0" y="0" width="38" height="48" rx="8" fill="#FFF6DE" stroke="#8567CC" stroke-width="2" />
+                  <rect x="11" y="-4" width="16" height="7" rx="3" fill="#9676E2" />
+                  <line x1="8" y1="15" x2="29" y2="15" stroke="#9676E2" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="8" y1="24" x2="26" y2="24" stroke="#5CB086" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="8" y1="33" x2="28" y2="33" stroke="#9676E2" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+                <circle cx="122" cy="190" r="9.5" fill="#FFFDF7" stroke="#3D7C5C" stroke-width="2" />
+
+                <!-- 透明头盔罩 -->
+                <circle cx="82" cy="84" r="58" fill="#FFFFFF" fill-opacity="0.6" stroke="#4E9A74" stroke-width="3" />
+
+                <!-- 紫色短发（纯实色矢量层） -->
+                <path d="M36 82 C32 48, 54 28, 82 28 C110 28, 132 48, 128 82 C131 98, 125 114, 113 118 L51 118 C39 114, 33 98, 36 82 Z" fill="#8B6AD9" />
+                <rect x="50" y="54" width="64" height="58" rx="28" fill="#FFE9DC" />
+                <path d="M46 72 C48 46, 66 36, 84 36 C103 36, 116 48, 118 72 C108 64, 98 60, 88 68 C78 58, 60 60, 46 72 Z" fill="#9A7BE6" />
+                <circle cx="105" cy="58" r="5.5" fill="#FFF1C2" stroke="#7B5AC4" stroke-width="1.5" />
+
+                <!-- 清澈蓝色圆眼睛 -->
+                <g>
+                  <ellipse cx="68" cy="84" rx="7.2" ry="8" fill="#2563EB" />
+                  <ellipse cx="68" cy="86.5" rx="5.2" ry="4.5" fill="#60A5FA" />
+                  <circle cx="65.5" cy="81" r="2.5" fill="#FFFFFF" />
+                  <circle cx="70.5" cy="87.5" r="1.2" fill="#FFFFFF" />
+                  <ellipse cx="96" cy="84" rx="7.2" ry="8" fill="#2563EB" />
+                  <ellipse cx="96" cy="86.5" rx="5.2" ry="4.5" fill="#60A5FA" />
+                  <circle cx="93.5" cy="81" r="2.5" fill="#FFFFFF" />
+                  <circle cx="98.5" cy="87.5" r="1.2" fill="#FFFFFF" />
+                </g>
+
+                <!-- 眉眼微笑表情 -->
+                <path d="M62 72 Q68 69 73 72" stroke="#6849B0" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path d="M91 72 Q96 69 102 72" stroke="#6849B0" stroke-width="2" fill="none" stroke-linecap="round" />
+                <ellipse cx="58" cy="94" rx="6" ry="3.5" fill="#F9B4C4" opacity="0.65" />
+                <ellipse cx="106" cy="94" rx="6" ry="3.5" fill="#F9B4C4" opacity="0.65" />
+                <path d="M77 96 Q82 101 87 96" stroke="#B56774" stroke-width="2.2" fill="none" stroke-linecap="round" />
+
+                <!-- 领圈与玻璃高光 -->
+                <rect x="46" y="129" width="72" height="14" rx="7" fill="#FFFDF7" stroke="#3D7C5C" stroke-width="2.2" />
+                <path d="M40 56 A48 48 0 0 1 68 34" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.86" />
+              </g>
+            </svg>
+            <div class="art-caption">
+              <span class="caption-badge"><span class="caption-dot" aria-hidden="true"></span>小店整理领航员 <strong>Dimoo</strong></span>
+              <span>手帐核对帖 · 云朵收纳盒已就绪</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 痛点区 -->
+      <section id="pain-points" class="pain-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">经营小店时的真实困扰</span>
+            <h2>不是你不够用心，而是琐碎细节太容易让人分神</h2>
+            <p>一个人兼顾选品、拍照、上架和打包时，缺少现成核对页往往意味着反复返工。</p>
+          </div>
+
+          <div class="pain-grid">
+            <article class="pain-note">
+              <div class="note-tape t1" aria-hidden="true"></div>
+              <h3>每次上新都像重新摸索</h3>
+              <p>主图拍好了才发现漏拍尺寸参照，详情页写完又忘记补充材质保养与发货时效，来回补图改字耗掉大半天。</p>
+            </article>
+
+            <article class="pain-note">
+              <div class="note-tape t2" aria-hidden="true"></div>
+              <h3>包材零散采购，算不清真实成本</h3>
+              <p>外盒、气泡袋、拉菲草、贴纸和说明卡单看都不贵，可叠加计泡运费与平台基础费率后，才发现单件毛利比预想薄很多。</p>
+            </article>
+
+            <article class="pain-note">
+              <div class="note-tape t3" aria-hidden="true"></div>
+              <h3>打包台堆满杂物，出货总怕漏项</h3>
+              <p>遇到集中发货就容易手忙脚乱：担心选错盒子规格、漏放使用说明卡，或者缓冲不够导致买家收到时外盒压痕变形。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 产品能帮什么 / 包含什么 -->
+      <section id="whats-inside">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">云朵收纳盒里装了什么</span>
+            <h2>两只分门别类的工具盒，把上架与出货理得清清楚楚</h2>
+            <p>打开就是可以直接复制填写的表格、文案框架与勾选清单，无需额外学习复杂工具。</p>
+          </div>
+
+          <div class="boxes-grid">
+            <!-- Listing Kit -->
+            <div class="cloud-box">
+              <div class="cloud-box-head">
+                <div class="box-identity">
+                  <div class="box-badge-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <rect x="4" y="3" width="16" height="18" rx="4" fill="#E6DAF8" stroke="#6D4CC2" stroke-width="1.8" />
+                      <path d="M8 8H16M8 12H16M8 16H13" stroke="#6D4CC2" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Listing Kit</h3>
+                    <span style="font-size: 0.84rem; color: #827596;">商品上架准备收纳盒</span>
+                  </div>
+                </div>
+                <span class="price-chip">单买 $7.99</span>
+              </div>
+              <p class="box-intro">帮助你在新品发布前把图文素材、规格说明与定价扣点一次核对完整，减少买家反复询问基础信息。</p>
+              <ul class="item-list">
+                <li>
+                  <span class="step-bubble">1</span>
+                  <div><strong>商品标题与卖点梳理表：</strong>按材质、尺寸、适用场景拆解重点，避免杂乱堆砌。</div>
+                </li>
+                <li>
+                  <span class="step-bubble">2</span>
+                  <div><strong>主图与附图拍摄核对清单：</strong>涵盖首图构图、细节特写、尺寸参照与包装图预检项。</div>
+                </li>
+                <li>
+                  <span class="step-bubble">3</span>
+                  <div><strong>详情页标准模块文案框架：</strong>包含规格参数表、保养提示、发货周期与退换须知模板。</div>
+                </li>
+                <li>
+                  <span class="step-bubble">4</span>
+                  <div><strong>上架前 15 项自检表 &amp; 基础定价表：</strong>核对 SKU 编码、库存设置与平台基础费率。</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Packaging Kit -->
+            <div class="cloud-box mint-box">
+              <div class="cloud-box-head">
+                <div class="box-identity">
+                  <div class="box-badge-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 8L12 4L20 8V16L12 20L4 16V8Z" fill="#E5F5EC" stroke="#336E50" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M4 8L12 12L20 8M12 12V20" stroke="#336E50" stroke-width="1.8" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Packaging Kit</h3>
+                    <span style="font-size: 0.84rem; color: #827596;">出货包装与成本收纳盒</span>
+                  </div>
+                </div>
+                <span class="price-chip">单买 $9.99</span>
+              </div>
+              <p class="box-intro">帮你选对纸盒与缓冲尺寸、算清每一单细碎包材与计泡运费，让打包台保持整洁有序。</p>
+              <ul class="item-list">
+                <li>
+                  <span class="step-bubble">1</span>
+                  <div><strong>包材选型与尺寸匹配对照表：</strong>按商品体积与易碎程度匹配外盒、内衬缓冲与防尘袋。</div>
+                </li>
+                <li>
+                  <span class="step-bubble">2</span>
+                  <div><strong>单件包材细项成本拆分表：</strong>把纸盒、贴纸、卡片、胶带折算到每一单的真实花费。</div>
+                </li>
+                <li>
+                  <span class="step-bubble">3</span>
+                  <div><strong>实重与计泡运费对比核算表：</strong>对比不同外盒尺寸对运费档位的影响，减少体积浪费。</div>
+                </li>
+                <li>
+                  <span class="step-bubble">4</span>
+                  <div><strong>打包出货标准动线卡 &amp; 说明卡框架：</strong>减少漏发错发，附温暖克制的开箱说明卡模板。</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 内置免费计算器小互动演示 + 正式免费计算器入口 -->
+      <section id="calculator-demo">
+        <div class="container">
+          <div class="calc-demo-card">
+            <div class="calc-demo-header">
+              <div>
+                <span class="sticker-pill">✦ 奶油记账台 · 页内免费互动试算演示</span>
+                <h2>先动手算一笔包装小账，再决定要不要入手工具包</h2>
+                <p>修改下方数字或点选贴纸预设，即时看看每月出货的包材总支出与容易漏算的细碎耗材（演示估算）。</p>
+              </div>
+              <div class="preset-group" role="group" aria-label="快捷单量预设">
+                <button type="button" class="preset-chip" data-orders="30" data-box="3.20" data-extra="0.55">刚起步 · 30单/月</button>
+                <button type="button" class="preset-chip is-active" data-orders="80" data-box="3.60" data-extra="0.75">稳定期 · 80单/月</button>
+                <button type="button" class="preset-chip" data-orders="160" data-box="3.40" data-extra="0.85">上新季 · 160单/月</button>
+              </div>
+            </div>
+
+            <div class="calc-workbench">
+              <div class="calc-inputs-pane">
+                <div class="field-group">
+                  <label for="cute-orders">
+                    <span>每月预计寄出包裹数</span>
+                    <span class="field-hint">单位：单 / 月</span>
+                  </label>
+                  <div class="cute-input-wrap">
+                    <input id="cute-orders" class="cute-input no-prefix" type="number" min="1" max="50000" step="1" value="80" inputmode="numeric">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="cute-box-cost">
+                    <span>每单外盒 + 基础运费估算</span>
+                    <span class="field-hint">平时最容易记得的支出</span>
+                  </label>
+                  <div class="cute-input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="cute-box-cost" class="cute-input" type="number" min="0" max="500" step="0.1" value="3.60" inputmode="decimal">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="cute-extra-cost">
+                    <span>每单细碎耗材（内衬/贴纸/说明卡/胶带）</span>
+                    <span class="field-hint">定价时最常漏算的部分</span>
+                  </label>
+                  <div class="cute-input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input id="cute-extra-cost" class="cute-input" type="number" min="0" max="100" step="0.05" value="0.75" inputmode="decimal">
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-result-pane" aria-live="polite">
+                <div class="result-grid">
+                  <div class="result-bubble">
+                    <span class="res-label">每单真实包装+运费合计</span>
+                    <strong class="res-value" id="cute-res-unit">$4.35</strong>
+                  </div>
+                  <div class="result-bubble">
+                    <span class="res-label">每月包装履约总支出估算</span>
+                    <strong class="res-value" id="cute-res-month">$348.00</strong>
+                  </div>
+                  <div class="result-bubble highlight-bubble">
+                    <span class="res-label">其中易被漏算的细碎耗材（每月累计）</span>
+                    <strong class="res-value" id="cute-res-hidden">$60.00 / 月</strong>
+                  </div>
+                </div>
+
+                <p class="demo-disclaimer">
+                  <strong>演示说明：</strong>本卡片仅为页面内基础算术估算演示，不含平台手续费、税费与退换损耗，<strong>不代表任何销量或收益承诺</strong>。如需核算计泡体积重与商品毛利率，请先使用完整版免费计算器试算后再决定是否购买。
+                </p>
+
+                <div class="calc-cta-bar">
+                  <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+                  <a href="https://pooh0801.github.io/calculator.html" class="btn btn-mint" data-plan-label="完整版免费计算器">打开完整版免费计算器</a>
+                  <span style="font-size: 0.83rem; color: #827596;">免费试算 · 觉得趁手再买工具包</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三档定价区 -->
+      <section id="pricing" class="pricing-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">清晰透明的三档定价</span>
+            <h2>按当前需要选择单盒，或一次收齐完整手帐组合</h2>
+            <p>一次性买断制，无月费订阅。上架与发货都需要整理的小店，选 Bundle 组合更省心。</p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Listing Kit -->
+            <article class="price-card">
+              <div>
+                <div class="plan-kicker">单盒方案 · 上架整理</div>
+                <h3 class="plan-title">Listing Kit</h3>
+                <div class="plan-price">
+                  <span class="num">$7.99</span>
+                  <span class="meta">/ 一次性买断</span>
+                </div>
+                <p class="plan-desc">适合已有稳定包材方案，现阶段重点把商品图文、详情页说明与上架自检理顺的卖家。</p>
+                <ul class="plan-list">
+                  <li>商品标题与核心卖点梳理表</li>
+                  <li>主图 / 细节图 / 尺寸图拍摄清单</li>
+                  <li>详情页参数与说明文案框架</li>
+                  <li>上架前 15 项自检清单与基础定价表</li>
+                </ul>
+              </div>
+              <!-- TODO: 上线前请将 https://www.creem.io/product/prod_6ta8MDcEt1xMeCjpKHEjSr 替换为真实 Creem 购买链接 -->
+              <a href="https://www.creem.io/product/prod_6ta8MDcEt1xMeCjpKHEjSr" class="btn btn-cream" data-plan-label="Listing Kit ($7.99)">购买 Listing Kit ($7.99)</a>
+            </article>
+
+            <!-- Bundle -->
+            <article class="price-card featured">
+              <span class="featured-tag">✦ 推荐完整收纳组合</span>
+              <div>
+                <div class="plan-kicker">全流程组合 · 上架 + 包装</div>
+                <h3 class="plan-title">Bundle</h3>
+                <div class="plan-price">
+                  <span class="num">$13.99</span>
+                  <span class="meta">/ Listing Kit + Packaging Kit</span>
+                </div>
+                <div class="bundle-math-note">
+                  含两套完整内容 · 比分开单买（$7.99 + $9.99 = $17.98）少付 $3.99
+                </div>
+                <p class="plan-desc">从商品页图文准备、定价核算到包材选型与打包出货，把小店前后两端流程一次性串联起来。</p>
+                <ul class="plan-list">
+                  <li>包含 <strong>Listing Kit</strong> 全部模板与核对表</li>
+                  <li>包含 <strong>Packaging Kit</strong> 全部包材与运费表格</li>
+                  <li>包材与运费成本可直接代入定价表核对</li>
+                  <li>一次整理到位，省去后续重复建表时间</li>
+                </ul>
+              </div>
+              <!-- TODO: 上线前请将 https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j 替换为真实 Creem 购买链接 -->
+              <a href="https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j" class="btn btn-primary" data-plan-label="Bundle ($13.99)">购买 Bundle ($13.99)</a>
+            </article>
+
+            <!-- Packaging Kit -->
+            <article class="price-card">
+              <div>
+                <div class="plan-kicker">单盒方案 · 包装出货</div>
+                <h3 class="plan-title">Packaging Kit</h3>
+                <div class="plan-price">
+                  <span class="num">$9.99</span>
+                  <span class="meta">/ 一次性买断</span>
+                </div>
+                <p class="plan-desc">适合商品页已稳定运行，希望重点梳理纸盒规格、单件耗材成本与打包台流程的卖家。</p>
+                <ul class="plan-list">
+                  <li>包材选型与防损尺寸匹配对照表</li>
+                  <li>单件包材细项成本拆分核算表</li>
+                  <li>实重与计泡运费档位对比模板</li>
+                  <li>打包出货标准动线卡与说明卡框架</li>
+                </ul>
+              </div>
+              <!-- TODO: 上线前请将 https://www.creem.io/product/prod_349whXgdHCN8UIzcnWJozc 替换为真实 Creem 购买链接 -->
+              <a href="https://www.creem.io/product/prod_349whXgdHCN8UIzcnWJozc" class="btn btn-cream" data-plan-label="Packaging Kit ($9.99)">购买 Packaging Kit ($9.99)</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ 购买前须知 -->
+      <section id="faq">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">购买前须知 &amp; 常见疑问</span>
+            <h2>把细节提前说清楚，方便你安心做决定</h2>
+            <p>支持无 JS 原生点击或键盘回车展开查看每一条说明。</p>
+          </div>
+
+          <div class="faq-wrap">
+            <details class="faq-card" open>
+              <summary>
+                <span>购买后收到的是什么形式？需要安装付费软件吗？</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  本产品为数字模板与核对清单工具包（非实物寄送）。通过 Creem 完成支付后即可获取下载文件，使用常见的免费表格与文档工具（如 Excel、WPS、Numbers 或在线表格软件）即可编辑保存，无需额外购买专用软件。
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-card">
+              <summary>
+                <span>单买其中一盒与直接选 Bundle ($13.99) 该怎么挑？</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  如果只售卖无需邮寄的虚拟作品，选 <strong>Listing Kit ($7.99)</strong> 即可；如果商品早已上架完毕、只想盘点纸盒耗材与打包动线，可选 <strong>Packaging Kit ($9.99)</strong>。只要涉及“上架实物商品 + 打包发货”，选 <strong>Bundle ($13.99)</strong> 包含两盒全部内容，比两盒分开单买少付 $3.99，也方便把包装运费直接计入商品定价。
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-card">
+              <summary>
+                <span>刚起步、还没出几单的新手小店也能看懂吗？</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  完全没问题。所有表格都采用直观的基础算式并配有填写提示，就像按手帐清单打勾一样顺手。越早把规格和成本账理顺，后面上新就越省力。
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-card">
+              <summary>
+                <span>购买前有什么诚实提醒？</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <div class="faq-body-inner">
+                  数字文件一经交付即可完整复制保存，因此建议你先试用上方的互动演示和免费计算器，确认核对方式符合习惯后再下单。我们也坦诚说明：工具包用于帮你理顺流程、算清成本与减少漏项，不对店铺销量、排名或收益作任何承诺。
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>云朵小店手帐工具屋 · Listing Kit &amp; Packaging Kit</strong>
+          <p class="footer-disclaimer">
+            原创与克制声明：本页领航员角色 Dimoo（紫发蓝眼绿色太空服小女孩）、云朵收纳盒与手帐贴纸均为纯内联 SVG/CSS 原创绘制，未引用任何第三方 IP 或外部请求；所有试算仅为成本结构辅助，不承诺经营收益。
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#whats-inside">收纳盒内容</a>
+          <a href="#calculator-demo">互动试算</a>
+          <a href="#pricing">三档定价</a>
+          <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+          <a href="https://pooh0801.github.io/calculator.html" data-plan-label="免费计算器正式入口">免费计算器</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- 同画风奶油手帐占位链接预览弹窗（默认带原生 hidden 与 display:none） -->
+    <div id="cute-modal-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cute-modal-title" aria-hidden="true">
+      <div class="cute-modal">
+        <div class="washi-strip" aria-hidden="true"></div>
+        <span class="sticker-pill">✦ 上线前链接替换提示</span>
+        <h3 id="cute-modal-title">已触发占位入口</h3>
+        <p id="cute-modal-desc">当前处于本地/预览模式，你点击的入口已绑定标准占位符，上线前在 HTML 中替换为真实地址即可直接跳转：</p>
+        <code id="cute-modal-code" class="modal-code-pill">https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j</code>
+        <div class="modal-actions">
+          <button type="button" id="cute-modal-close" class="btn btn-primary">知道啦，返回页面</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var ordersInput = document.getElementById('cute-orders');
+        var boxInput = document.getElementById('cute-box-cost');
+        var extraInput = document.getElementById('cute-extra-cost');
+        var resUnit = document.getElementById('cute-res-unit');
+        var resMonth = document.getElementById('cute-res-month');
+        var resHidden = document.getElementById('cute-res-hidden');
+        var presetBtns = document.querySelectorAll('.preset-chip');
+
+        function clampNum(val, min, max) {
+          var n = parseFloat(val);
+          if (isNaN(n) || n < min) return min;
+          if (n > max) return max;
+          return n;
+        }
+
+        function formatUSD(n) {
+          return '$' + n.toFixed(2);
+        }
+
+        function updateCalc() {
+          if (!ordersInput || !boxInput || !extraInput || !resUnit || !resMonth || !resHidden) return;
+          var orders = clampNum(ordersInput.value, 0, 100000);
+          var box = clampNum(boxInput.value, 0, 10000);
+          var extra = clampNum(extraInput.value, 0, 10000);
+
+          var unitTotal = box + extra;
+          var monthTotal = unitTotal * orders;
+          var hiddenTotal = extra * orders;
+
+          resUnit.textContent = formatUSD(unitTotal);
+          resMonth.textContent = formatUSD(monthTotal);
+          resHidden.textContent = formatUSD(hiddenTotal) + ' / 月';
+        }
+
+        if (ordersInput && boxInput && extraInput) {
+          [ordersInput, boxInput, extraInput].forEach(function (el) {
+            el.addEventListener('input', function () {
+              presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+              updateCalc();
+            });
+          });
+
+          presetBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+              btn.classList.add('is-active');
+              ordersInput.value = btn.getAttribute('data-orders') || '80';
+              boxInput.value = btn.getAttribute('data-box') || '3.60';
+              extraInput.value = btn.getAttribute('data-extra') || '0.75';
+              updateCalc();
+            });
+          });
+
+          updateCalc();
+        }
+
+        var backdrop = document.getElementById('cute-modal-backdrop');
+        var modalTitle = document.getElementById('cute-modal-title');
+        var modalCode = document.getElementById('cute-modal-code');
+        var closeBtn = document.getElementById('cute-modal-close');
+        var lastTrigger = null;
+
+        function openModal(label, href, triggerEl) {
+          if (!backdrop || !modalTitle || !modalCode || !closeBtn) return;
+          lastTrigger = triggerEl;
+          modalTitle.textContent = '入口预览：' + (label || '链接占位符');
+          modalCode.textContent = 'href="' + href + '"';
+          backdrop.removeAttribute('hidden');
+          backdrop.classList.add('is-open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (!backdrop) return;
+          backdrop.classList.remove('is-open');
+          backdrop.setAttribute('aria-hidden', 'true');
+          backdrop.setAttribute('hidden', '');
+          if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!target || typeof target.closest !== 'function') return;
+          var link = target.closest('a[href]');
+          if (!link) return;
+          var href = link.getAttribute('href') || '';
+          if (href.indexOf('#CREEM_') === 0 || href === 'https://pooh0801.github.io/calculator.html') {
+            e.preventDefault();
+            openModal(link.getAttribute('data-plan-label') || link.textContent.trim(), href, link);
+          }
+        });
+
+        if (closeBtn && backdrop) {
+          closeBtn.addEventListener('click', closeModal);
+          backdrop.addEventListener('click', function (e) {
+            if (e.target === backdrop) closeModal();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+              closeModal();
+            }
+          });
+        }
+      } catch (err) {
+        /* 渐进增强保护：即使沙箱限制部分脚本接口，静态页面内容依旧完整可见 */
+      }
+    })();
+  </script>
+</body>
+</html>

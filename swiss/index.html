@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing Kit &amp; Packaging Kit — 标准化上架与包装工作表</title>
+  <meta name="description" content="面向独立卖家与品牌工作室的标准化商品上架与包装核算工具包：Listing Kit ($7.99)、Packaging Kit ($9.99)、Bundle ($13.99)，支持免费试算。">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM — 极简专业版（瑞士国际主义网格排版）
+       沙箱与渐进增强兼容：不声明 :root 变量（绑定于 .page-shell 并设字面纸白底色），
+       不在 html/body 设置 overflow-x:hidden 或视口相对高度，杜绝自适应 iframe 塌陷。
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F6F6F3;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      --paper-bg: #F6F6F3;
+      --surface-white: #FFFFFF;
+      --ink-black: #111111;
+      --ink-dark: #3D3D3D;
+      --ink-grey: #707070;
+      --rule-light: #D6D6D0;
+      --rule-strong: #111111;
+      --accent-red: #D6361F;
+      --accent-red-hover: #B52A15;
+      --accent-red-active: #8F1F0E;
+
+      display: block;
+      width: 100%;
+      overflow-x: clip;
+      background-color: #F6F6F3;
+      color: #111111;
+      text-align: left;
+    }
+
+    h1, h2, h3, p, ul, li {
+      margin: 0;
+      padding: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background-color: #111111;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-weight: 600;
+      z-index: 200;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      outline: 2px solid #D6361F;
+      outline-offset: 2px;
+    }
+
+    .page-shell a:focus-visible,
+    .page-shell button:focus-visible,
+    .page-shell input:focus-visible,
+    .page-shell summary:focus-visible {
+      outline: 2px solid #D6361F;
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* 顶部网格导航（正常文档流，0px 直角，无 backdrop-filter） */
+    .site-header {
+      background-color: #F6F6F3;
+      border-bottom: 1px solid #111111;
+    }
+
+    .header-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #111111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+    }
+
+    .accent-square {
+      width: 10px;
+      height: 10px;
+      background-color: #D6361F;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      color: #3D3D3D;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 4px 0;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-item:hover {
+      color: #111111;
+      border-bottom-color: #111111;
+    }
+
+    .nav-item-accent {
+      color: #D6361F;
+      font-weight: 600;
+    }
+
+    .nav-item-accent:hover {
+      color: #B52A15;
+      border-bottom-color: #D6361F;
+    }
+
+    /* 瑞士直角按钮系统（完整 hover / focus-visible / active 三态） */
+    .swiss-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 50px;
+      padding: 12px 22px;
+      border-radius: 0;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #111111;
+      transition:
+        background-color 140ms ease,
+        color 140ms ease,
+        border-color 140ms ease,
+        transform 140ms ease;
+      user-select: none;
+      text-align: left;
+    }
+
+    .swiss-btn:active {
+      transform: translateY(1px);
+    }
+
+    .swiss-btn-black {
+      background-color: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .swiss-btn-black:hover {
+      background-color: #2B2B2B;
+      border-color: #2B2B2B;
+    }
+
+    .swiss-btn-black:active {
+      background-color: #000000;
+    }
+
+    .swiss-btn-accent {
+      background-color: #D6361F;
+      color: #FFFFFF;
+      border-color: #D6361F;
+    }
+
+    .swiss-btn-accent:hover {
+      background-color: #B52A15;
+      border-color: #B52A15;
+    }
+
+    .swiss-btn-accent:active {
+      background-color: #8F1F0E;
+      border-color: #8F1F0E;
+    }
+
+    .swiss-btn-outline {
+      background-color: transparent;
+      color: #111111;
+      border-color: #111111;
+    }
+
+    .swiss-btn-outline:hover {
+      background-color: #111111;
+      color: #FFFFFF;
+    }
+
+    .swiss-btn-outline:active {
+      background-color: #262626;
+      color: #FFFFFF;
+    }
+
+    /* 瑞士 12 栏非对称主网格 */
+    .swiss-section {
+      padding: 84px 0;
+      border-bottom: 1px solid #D6D6D0;
+    }
+
+    .swiss-12col {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .col-meta {
+      grid-column: 1 / 5;
+    }
+
+    .col-main {
+      grid-column: 5 / 13;
+    }
+
+    .index-num {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #D6361F;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .sec-title {
+      font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .sec-note {
+      font-size: 0.92rem;
+      color: #707070;
+      max-width: 300px;
+    }
+
+    /* 首屏 Hero（精确留白控制，1280x800 首屏底部干净收束于结构黑线，不裁切下节文字） */
+    .hero {
+      padding: 86px 0 98px;
+      border-bottom: 1px solid #111111;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    .hero-copy {
+      grid-column: 1 / 8;
+    }
+
+    .hero-diagram {
+      grid-column: 8 / 13;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #707070;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.92rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      color: #111111;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: #3D3D3D;
+      max-width: 560px;
+      margin-bottom: 32px;
+      line-height: 1.68;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-specs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #D6D6D0;
+      font-size: 0.84rem;
+      color: #707070;
+    }
+
+    .hero-specs-bar strong {
+      color: #111111;
+    }
+
+    /* 首屏瑞士制图框 */
+    .diagram-frame {
+      background-color: #FFFFFF;
+      border: 1px solid #111111;
+      padding: 22px;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-meta {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #D6D6D0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #707070;
+      letter-spacing: 0.04em;
+    }
+
+    /* 01 痛点区 */
+    .pain-rows {
+      border-top: 1px solid #111111;
+    }
+
+    .pain-row {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      padding: 24px 0;
+      border-bottom: 1px solid #D6D6D0;
+    }
+
+    .pain-idx {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #707070;
+      padding-top: 3px;
+    }
+
+    .pain-row h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pain-row p {
+      font-size: 0.94rem;
+      color: #3D3D3D;
+      max-width: 600px;
+    }
+
+    /* 02 产品构成表 */
+    .kit-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 2px solid #111111;
+      border-left: 1px solid #D6D6D0;
+      border-right: 1px solid #D6D6D0;
+      border-bottom: 1px solid #D6D6D0;
+      background-color: #FFFFFF;
+    }
+
+    .kit-col {
+      padding: 28px 26px;
+    }
+
+    .kit-col + .kit-col {
+      border-left: 1px solid #D6D6D0;
+    }
+
+    .kit-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #111111;
+      gap: 12px;
+    }
+
+    .kit-col-head h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .kit-col-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .kit-purpose {
+      font-size: 0.9rem;
+      color: #707070;
+      margin-bottom: 20px;
+    }
+
+    .kit-spec-list {
+      list-style: none;
+      border-top: 1px solid #D6D6D0;
+    }
+
+    .kit-spec-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #D6D6D0;
+      font-size: 0.91rem;
+      color: #3D3D3D;
+    }
+
+    .kit-spec-list strong {
+      color: #111111;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* 03 内置免费计算器小互动演示 */
+    .worksheet-box {
+      background-color: #FFFFFF;
+      border: 1px solid #111111;
+      border-top: 3px solid #111111;
+    }
+
+    .worksheet-toolbar {
+      padding: 16px 24px;
+      border-bottom: 1px solid #D6D6D0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .worksheet-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #707070;
+    }
+
+    .swiss-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swiss-preset-btn {
+      background-color: transparent;
+      color: #3D3D3D;
+      border: 1px solid #D6D6D0;
+      border-radius: 0;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .swiss-preset-btn:hover {
+      border-color: #111111;
+      color: #111111;
+    }
+
+    .swiss-preset-btn.is-active {
+      background-color: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+    }
+
+    .worksheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ws-inputs {
+      padding: 24px;
+      border-right: 1px solid #D6D6D0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ws-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+
+    .ws-field small {
+      display: block;
+      font-size: 0.78rem;
+      color: #707070;
+      margin-bottom: 8px;
+    }
+
+    .ws-input-row {
+      display: flex;
+      align-items: center;
+      border: 1px solid #111111;
+      background-color: #F6F6F3;
+    }
+
+    .ws-unit-tag {
+      padding: 0 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #707070;
+      border-right: 1px solid #D6D6D0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ws-input {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      background-color: transparent;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111111;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ws-results {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ws-readouts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .ws-stat {
+      border-left: 2px solid #111111;
+      padding-left: 12px;
+    }
+
+    .ws-stat.stat-accent {
+      grid-column: 1 / -1;
+      border-left: 3px solid #D6361F;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+
+    .ws-stat-label {
+      display: block;
+      font-size: 0.79rem;
+      color: #707070;
+      margin-bottom: 4px;
+    }
+
+    .ws-stat-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111111;
+    }
+
+    .stat-accent .ws-stat-val {
+      color: #D6361F;
+    }
+
+    .ws-bar-wrap {
+      padding-top: 6px;
+    }
+
+    .ws-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #707070;
+      margin-bottom: 6px;
+    }
+
+    .ws-bar-track {
+      height: 6px;
+      background-color: #D6D6D0;
+      display: flex;
+    }
+
+    .ws-bar-main {
+      background-color: #111111;
+      height: 100%;
+      transition: width 140ms ease;
+    }
+
+    .ws-bar-uncounted {
+      background-color: #D6361F;
+      height: 100%;
+      transition: width 140ms ease;
+    }
+
+    .ws-disclaimer {
+      font-size: 0.79rem;
+      color: #707070;
+      line-height: 1.55;
+      padding-top: 12px;
+      border-top: 1px solid #D6D6D0;
+    }
+
+    .ws-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 04 三档定价区 */
+    .swiss-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .swiss-tier {
+      background-color: #FFFFFF;
+      border: 1px solid #D6D6D0;
+      border-top: 3px solid #111111;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .swiss-tier:hover,
+    .swiss-tier:focus-within {
+      border-color: #111111;
+      transform: translateY(-3px);
+    }
+
+    .swiss-tier.is-bundle {
+      border: 1px solid #111111;
+      border-top: 4px solid #D6361F;
+    }
+
+    .swiss-tier.is-bundle:hover,
+    .swiss-tier.is-bundle:focus-within {
+      border-color: #D6361F;
+      border-top-color: #D6361F;
+    }
+
+    .swiss-tier-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #707070;
+      margin-bottom: 12px;
+    }
+
+    .bundle-label {
+      color: #D6361F;
+    }
+
+    .swiss-tier h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .swiss-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #D6D6D0;
+    }
+
+    .swiss-price-val {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .swiss-price-term {
+      font-size: 0.82rem;
+      color: #707070;
+    }
+
+    .swiss-bundle-note {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #D6361F;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #D6D6D0;
+    }
+
+    .swiss-tier-desc {
+      font-size: 0.9rem;
+      color: #3D3D3D;
+      margin-bottom: 20px;
+    }
+
+    .swiss-tier-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 28px;
+      font-size: 0.88rem;
+      color: #3D3D3D;
+    }
+
+    .swiss-tier-items li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .swiss-tier-items li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #707070;
+    }
+
+    .is-bundle .swiss-tier-items li::before {
+      color: #D6361F;
+    }
+
+    .swiss-tier .swiss-btn {
+      width: 100%;
+    }
+
+    /* 05 购买须知手风琴 */
+    .swiss-faq-list {
+      border-top: 1px solid #111111;
+    }
+
+    details.swiss-faq {
+      border-bottom: 1px solid #D6D6D0;
+    }
+
+    details.swiss-faq[open] {
+      border-bottom-color: #111111;
+    }
+
+    details.swiss-faq summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    details.swiss-faq summary:hover {
+      color: #D6361F;
+    }
+
+    details.swiss-faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .swiss-faq-icon::before {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #111111;
+    }
+
+    details.swiss-faq[open] .swiss-faq-icon::before {
+      content: "−";
+      color: #D6361F;
+    }
+
+    .swiss-faq-answer {
+      padding: 0 0 22px;
+      font-size: 0.93rem;
+      color: #3D3D3D;
+      max-width: 680px;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      padding: 44px 0 56px;
+      border-top: 1px solid #111111;
+      font-size: 0.84rem;
+      color: #707070;
+    }
+
+    .footer-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .footer-left {
+      grid-column: 1 / 8;
+    }
+
+    .footer-right {
+      grid-column: 8 / 13;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .footer-right a {
+      color: #111111;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer-right a:hover {
+      border-bottom-color: #111111;
+    }
+
+    /* 瑞士直角弹窗（默认原生 hidden + display:none） */
+    .swiss-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .swiss-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.56);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .swiss-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .swiss-modal {
+      background-color: #FFFFFF;
+      border: 1px solid #111111;
+      border-top: 4px solid #D6361F;
+      max-width: 460px;
+      width: 100%;
+      padding: 28px 26px 24px;
+    }
+
+    .swiss-modal-kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #D6361F;
+      margin-bottom: 8px;
+    }
+
+    .swiss-modal h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .swiss-modal p {
+      font-size: 0.9rem;
+      color: #3D3D3D;
+      margin-bottom: 16px;
+    }
+
+    .swiss-modal-code {
+      display: block;
+      background-color: #F6F6F3;
+      border: 1px solid #D6D6D0;
+      border-left: 3px solid #111111;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #111111;
+      word-break: break-all;
+      margin-bottom: 20px;
+    }
+
+    .swiss-modal-actions {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .hero-layout,
+      .swiss-12col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-diagram,
+      .col-meta,
+      .col-main,
+      .footer-left,
+      .footer-right {
+        grid-column: 1 / -1;
+      }
+
+      .sec-note {
+        max-width: 100%;
+      }
+
+      .kit-columns,
+      .worksheet-grid,
+      .swiss-pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kit-col + .kit-col {
+        border-left: none;
+        border-top: 1px solid #D6D6D0;
+      }
+
+      .ws-inputs {
+        border-right: none;
+        border-bottom: 1px solid #D6D6D0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .header-grid {
+        min-height: auto;
+        padding-top: 9px;
+        padding-bottom: 9px;
+        gap: 6px;
+      }
+
+      .brand-mark {
+        font-size: 0.86rem;
+      }
+
+      .nav-list {
+        width: 100%;
+        gap: 6px;
+        justify-content: space-between;
+      }
+
+      .nav-item {
+        font-size: 0.74rem;
+      }
+
+      .diagram-frame {
+        padding: 14px;
+      }
+
+      .diagram-meta {
+        font-size: 0.68rem;
+      }
+
+      .hero {
+        padding: 26px 0 38px;
+      }
+
+      .hero-layout {
+        gap: 22px;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        margin-bottom: 12px;
+      }
+
+      .hero h1 {
+        font-size: 1.82rem;
+        margin-bottom: 14px;
+      }
+
+      .hero-lead {
+        font-size: 0.94rem;
+        margin-bottom: 20px;
+      }
+
+      .hero-actions {
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .hero-actions .swiss-btn,
+      .ws-cta-row .swiss-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .hero-specs-bar {
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 14px;
+        font-size: 0.81rem;
+      }
+
+      .swiss-section {
+        padding: 52px 0;
+      }
+
+      .ws-readouts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" lang="zh-CN">
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-grid">
+        <a href="#top" id="top" class="brand-mark">
+          <span class="accent-square" aria-hidden="true"></span>
+          <span>SELLER STANDARD WORKSHEETS</span>
+        </a>
+        <nav class="nav-list" aria-label="页面导航">
+          <a href="#issues" class="nav-item">01 问题</a>
+          <a href="#contents" class="nav-item">02 构成</a>
+          <a href="#worksheet-demo" class="nav-item">03 试算</a>
+          <a href="#pricing" class="nav-item">04 定价</a>
+          <a href="#notes" class="nav-item">05 须知</a>
+          <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+          <a href="https://pooh0801.github.io/calculator.html" class="nav-item nav-item-accent" data-item-label="完整版免费计算器">免费计算器 →</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 首屏 Hero -->
+      <section class="hero">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="accent-square" aria-hidden="true"></span>
+              <span>OPERATIONAL TEMPLATES / LISTING &amp; PACKAGING</span>
+            </div>
+            <h1>
+              商品上架与出货包装，<br>
+              一套标准工作表。
+            </h1>
+            <p class="hero-lead">
+              消除重复核对与包材成本盲区。面向独立卖家与小型品牌工作室的结构化清单与成本核算模板，一次性买断，无需额外订阅软件。
+            </p>
+            <div class="hero-actions">
+              <a href="#pricing" class="swiss-btn swiss-btn-black">
+                <span>查看三档定价方案</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#worksheet-demo" class="swiss-btn swiss-btn-outline">
+                <span>先在页内试算成本</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="hero-specs-bar">
+              <span><strong>交付格式：</strong>通用可编辑表格与核对文档</span>
+              <span><strong>授权方式：</strong>买断制（$7.99 – $13.99）</span>
+              <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+              <a href="https://pooh0801.github.io/calculator.html" data-item-label="完整版免费计算器" style="color: #D6361F; font-weight: 600; text-decoration: none;">打开完整版免费计算器 →</a>
+            </div>
+          </div>
+
+          <!-- 瑞士正交几何技术图示（纯内联 SVG） -->
+          <div class="hero-diagram">
+            <div class="diagram-frame">
+              <svg class="diagram-svg" viewBox="0 0 380 270" role="img" aria-label="瑞士几何版式示意图：左侧为商品上架网格结构图，右侧为包装箱三向尺寸正交投影图">
+                <line x1="190" y1="12" x2="190" y2="258" stroke="#D6D6D0" stroke-width="1" />
+                <line x1="12" y1="40" x2="368" y2="40" stroke="#D6D6D0" stroke-width="1" />
+
+                <text x="16" y="27" fill="#111111" font-size="11" font-weight="700" font-family="sans-serif">A / LISTING_LAYOUT</text>
+                <rect x="20" y="58" width="146" height="88" fill="none" stroke="#111111" stroke-width="1.5" />
+                <line x1="20" y1="58" x2="166" y2="146" stroke="#D6D6D0" stroke-width="1" />
+                <rect x="20" y="160" width="96" height="10" fill="#111111" />
+                <rect x="20" y="180" width="146" height="6" fill="#707070" />
+                <rect x="20" y="194" width="126" height="6" fill="#707070" />
+                <rect x="20" y="218" width="12" height="12" fill="#D6361F" />
+                <line x1="40" y1="224" x2="150" y2="224" stroke="#111111" stroke-width="1.5" />
+                <rect x="20" y="238" width="12" height="12" fill="none" stroke="#111111" stroke-width="1.5" />
+                <line x1="40" y1="244" x2="132" y2="244" stroke="#111111" stroke-width="1.5" />
+
+                <text x="206" y="27" fill="#111111" font-size="11" font-weight="700" font-family="sans-serif">B / PACKAGING_SPEC</text>
+                <polygon points="284,64 352,98 284,132 216,98" fill="none" stroke="#111111" stroke-width="1.5" />
+                <polygon points="216,98 284,132 284,206 216,172" fill="none" stroke="#111111" stroke-width="1.5" />
+                <polygon points="352,98 284,132 284,206 352,172" fill="none" stroke="#111111" stroke-width="1.5" />
+                <line x1="250" y1="81" x2="318" y2="115" stroke="#111111" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                <line x1="216" y1="226" x2="352" y2="226" stroke="#D6361F" stroke-width="1.5" />
+                <line x1="216" y1="221" x2="216" y2="231" stroke="#D6361F" stroke-width="1.5" />
+                <line x1="352" y1="221" x2="352" y2="231" stroke="#D6361F" stroke-width="1.5" />
+                <text x="284" y="244" text-anchor="middle" fill="#D6361F" font-size="10" font-weight="700" font-family="sans-serif">W × D × H / BOM_COST</text>
+              </svg>
+              <div class="diagram-meta">
+                <span>FIG. 01 — WORKFLOW ARCHITECTURE</span>
+                <span>SCALE 1:1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 痛点区 -->
+      <section id="issues" class="swiss-section">
+        <div class="container swiss-12col">
+          <div class="col-meta">
+            <span class="index-num">01 / 问题诊断</span>
+            <h2 class="sec-title">缺乏标准清单导致的日常运营损耗</h2>
+            <p class="sec-note">多数返工与毛利偏差，源于基础环节没有固化为固定核对项。</p>
+          </div>
+
+          <div class="col-main">
+            <div class="pain-rows">
+              <article class="pain-row">
+                <div class="pain-idx">01.1</div>
+                <div>
+                  <h3>商品页关键规格易遗漏</h3>
+                  <p>每次上新凭记忆撰写文案与拍图，容易漏掉尺寸参照、材质限制或发货周期说明，导致售前反复解释与退换沟通成本上升。</p>
+                </div>
+              </article>
+
+              <article class="pain-row">
+                <div class="pain-idx">01.2</div>
+                <div>
+                  <h3>单件包装与计泡成本核算失准</h3>
+                  <p>定价时只计入裸品成本与首重运费，忽略缓冲内衬、封箱耗材、说明卡以及外箱尺寸跨档触发的体积重差价。</p>
+                </div>
+              </article>
+
+              <article class="pain-row">
+                <div class="pain-idx">01.3</div>
+                <div>
+                  <h3>多品类打包缺少统一作业标准</h3>
+                  <p>出货高峰期无箱型匹配对照表与核对步骤卡，容易选大外箱造成空间浪费，或因漏放说明卡、缓冲不足影响交付质量。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 内容构成 -->
+      <section id="contents" class="swiss-section">
+        <div class="container swiss-12col">
+          <div class="col-meta">
+            <span class="index-num">02 / 工具包构成</span>
+            <h2 class="sec-title">两套独立且互补的标准工作模块</h2>
+            <p class="sec-note">即开即用的结构化表格与文档框架，不堆砌理论，直接对齐日常执行。</p>
+          </div>
+
+          <div class="col-main">
+            <div class="kit-columns">
+              <div class="kit-col">
+                <div class="kit-col-head">
+                  <h3>Listing Kit</h3>
+                  <span class="kit-col-price">$7.99</span>
+                </div>
+                <p class="kit-purpose">商品上架图文规划、详情页信息框架与发布前自检。</p>
+                <ul class="kit-spec-list">
+                  <li>
+                    <strong>标题与核心卖点拆解表</strong>
+                    按品类规格、使用场景与核心特征分层整理，保持表达克制清晰。
+                  </li>
+                  <li>
+                    <strong>主图与附图拍摄核对清单</strong>
+                    覆盖首图主体、细节质感、尺寸参照物与包装交付物全貌图。
+                  </li>
+                  <li>
+                    <strong>详情页标准信息模块模板</strong>
+                    包含规格参数表、保养说明、发货时效与退换货须知文本结构。
+                  </li>
+                  <li>
+                    <strong>上架前 15 项自检清单与基础定价表</strong>
+                    逐项校验 SKU 编号、库存设置、属性字段与平台基础扣点。
+                  </li>
+                </ul>
+              </div>
+
+              <div class="kit-col">
+                <div class="kit-col-head">
+                  <h3>Packaging Kit</h3>
+                  <span class="kit-col-price">$9.99</span>
+                </div>
+                <p class="kit-purpose">实物包材选型、单件耗材拆分核算与打包出货标准化。</p>
+                <ul class="kit-spec-list">
+                  <li>
+                    <strong>包材规格与防损尺寸匹配表</strong>
+                    按商品尺寸与易碎等级对应外盒、缓冲填充与封箱材料。
+                  </li>
+                  <li>
+                    <strong>单件包材全项成本拆分表</strong>
+                    将纸盒、内衬、防尘袋、贴纸、胶带与说明卡精确折算至单件。
+                  </li>
+                  <li>
+                    <strong>实重与体积重（计泡）运费核算表</strong>
+                    对比不同外箱规格对应的计费重量档位，识别无效体积支出。
+                  </li>
+                  <li>
+                    <strong>打包台作业流程卡与说明卡文案框架</strong>
+                    固化出货核对顺序，附简洁通用的开箱说明与售后指引文本。
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 内置免费计算器小互动演示 + 正式免费计算器入口 -->
+      <section id="worksheet-demo" class="swiss-section">
+        <div class="container swiss-12col">
+          <div class="col-meta">
+            <span class="index-num">03 / 免费试算演示</span>
+            <h2 class="sec-title">先试算履约成本，再决定是否购买</h2>
+            <p class="sec-note">页内提供基础成本演示工作表；如需核算完整商品毛利与计泡档位，请打开免费计算器。</p>
+          </div>
+
+          <div class="col-main">
+            <div class="worksheet-box">
+              <div class="worksheet-toolbar">
+                <span class="worksheet-label">WORKSHEET DEMO — 月度包装与耗材支出估算</span>
+                <div class="swiss-presets" role="group" aria-label="单量规模预设">
+                  <button type="button" class="swiss-preset-btn" data-orders="30" data-base="3.40" data-extra="0.55">30 单/月</button>
+                  <button type="button" class="swiss-preset-btn is-active" data-orders="100" data-base="3.60" data-extra="0.75">100 单/月</button>
+                  <button type="button" class="swiss-preset-btn" data-orders="300" data-base="3.30" data-extra="0.80">300 单/月</button>
+                </div>
+              </div>
+
+              <div class="worksheet-grid">
+                <div class="ws-inputs">
+                  <div class="ws-field">
+                    <label for="swiss-orders">月均发货单数</label>
+                    <small>每月实际寄出的包裹数量</small>
+                    <div class="ws-input-row">
+                      <span class="ws-unit-tag">单</span>
+                      <input id="swiss-orders" class="ws-input" type="number" min="1" max="100000" step="1" value="100" inputmode="numeric">
+                    </div>
+                  </div>
+
+                  <div class="ws-field">
+                    <label for="swiss-base">单件外箱与基础运费</label>
+                    <small>常规记账中已计入的直接履约成本</small>
+                    <div class="ws-input-row">
+                      <span class="ws-unit-tag">$</span>
+                      <input id="swiss-base" class="ws-input" type="number" min="0" max="1000" step="0.1" value="3.60" inputmode="decimal">
+                    </div>
+                  </div>
+
+                  <div class="ws-field">
+                    <label for="swiss-extra">单件细碎辅材支出</label>
+                    <small>缓冲内衬、胶带、贴纸、说明卡等易漏算项</small>
+                    <div class="ws-input-row">
+                      <span class="ws-unit-tag">$</span>
+                      <input id="swiss-extra" class="ws-input" type="number" min="0" max="500" step="0.05" value="0.75" inputmode="decimal">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ws-results" aria-live="polite">
+                  <div class="ws-readouts">
+                    <div class="ws-stat">
+                      <span class="ws-stat-label">单件真实包装与运费</span>
+                      <strong class="ws-stat-val" id="swiss-out-unit">$4.35</strong>
+                    </div>
+                    <div class="ws-stat">
+                      <span class="ws-stat-label">月度包装履约总支出</span>
+                      <strong class="ws-stat-val" id="swiss-out-month">$435.00</strong>
+                    </div>
+                    <div class="ws-stat stat-accent">
+                      <span class="ws-stat-label">月度易漏算细碎辅材累计</span>
+                      <strong class="ws-stat-val" id="swiss-out-extra">$75.00 / 月</strong>
+                    </div>
+                  </div>
+
+                  <div class="ws-bar-wrap">
+                    <div class="ws-bar-labels">
+                      <span id="swiss-lbl-base">直接外箱与运费 82.8%</span>
+                      <span id="swiss-lbl-extra" style="color: #D6361F; font-weight: 600;">细碎辅材占比 17.2%</span>
+                    </div>
+                    <div class="ws-bar-track" aria-hidden="true">
+                      <div id="swiss-bar-base" class="ws-bar-main" style="width: 82.8%;"></div>
+                      <div id="swiss-bar-extra" class="ws-bar-uncounted" style="width: 17.2%;"></div>
+                    </div>
+                  </div>
+
+                  <p class="ws-disclaimer">
+                    说明：本表为页内算术估算演示，不含平台佣金、税费及退换损耗，不构成任何经营收益承诺。购买前可先通过完整版免费计算器试算实际商品毛利。
+                  </p>
+
+                  <div class="ws-cta-row">
+                    <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+                    <a href="https://pooh0801.github.io/calculator.html" class="swiss-btn swiss-btn-outline" data-item-label="完整版免费计算器">
+                      <span>打开完整版免费计算器</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 三档定价区 -->
+      <section id="pricing" class="swiss-section">
+        <div class="container swiss-12col">
+          <div class="col-meta">
+            <span class="index-num">04 / 定价方案</span>
+            <h2 class="sec-title">三档透明买断定价</h2>
+            <p class="sec-note">无订阅制、无隐藏收费。需同时规范上架与出货核算时，Bundle 具备更高组合效率。</p>
+          </div>
+
+          <div class="col-main">
+            <div class="swiss-pricing-grid">
+              <article class="swiss-tier">
+                <div>
+                  <div class="swiss-tier-meta">
+                    <span>OPTION A</span>
+                    <span>SINGLE</span>
+                  </div>
+                  <h3>Listing Kit</h3>
+                  <div class="swiss-price-line">
+                    <span class="swiss-price-val">$7.99</span>
+                    <span class="swiss-price-term">USD / 买断</span>
+                  </div>
+                  <p class="swiss-tier-desc">适用于纯虚拟商品，或包装方案已固定、仅需规范新品上架流程的卖家。</p>
+                  <ul class="swiss-tier-items">
+                    <li>标题与核心卖点拆解表</li>
+                    <li>主图与附图拍摄核对清单</li>
+                    <li>详情页标准参数与条款框架</li>
+                    <li>上架前 15 项自检与基础定价表</li>
+                  </ul>
+                </div>
+                <!-- TODO: 上线前请将 https://www.creem.io/product/prod_6ta8MDcEt1xMeCjpKHEjSr 替换为真实 Creem 购买链接 -->
+                <a href="https://www.creem.io/product/prod_6ta8MDcEt1xMeCjpKHEjSr" class="swiss-btn swiss-btn-outline" data-item-label="Listing Kit ($7.99)">
+                  <span>购买 Listing Kit</span>
+                  <span>$7.99</span>
+                </a>
+              </article>
+
+              <article class="swiss-tier is-bundle">
+                <div>
+                  <div class="swiss-tier-meta">
+                    <span class="bundle-label">OPTION B / 推荐组合</span>
+                    <span class="bundle-label">FULL SET</span>
+                  </div>
+                  <h3>Bundle</h3>
+                  <div class="swiss-price-line">
+                    <span class="swiss-price-val">$13.99</span>
+                    <span class="swiss-price-term">USD / 买断</span>
+                  </div>
+                  <div class="swiss-bundle-note">
+                    含 Listing Kit + Packaging Kit 完整内容（较单买合计 $17.98 节省 $3.99）
+                  </div>
+                  <p class="swiss-tier-desc">统一前端商品定价与后端包材运费核算口径，一次配齐完整运营工作表。</p>
+                  <ul class="swiss-tier-items">
+                    <li>包含 Listing Kit 全部工作表与清单</li>
+                    <li>包含 Packaging Kit 全部包材与运费表</li>
+                    <li>包材与运费数据直接衔接商品定价表</li>
+                    <li>减少跨表格重复录入与口径偏差</li>
+                  </ul>
+                </div>
+                <!-- TODO: 上线前请将 https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j 替换为真实 Creem 购买链接 -->
+                <a href="https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j" class="swiss-btn swiss-btn-accent" data-item-label="Bundle ($13.99)">
+                  <span>购买 Bundle 组合</span>
+                  <span>$13.99</span>
+                </a>
+              </article>
+
+              <article class="swiss-tier">
+                <div>
+                  <div class="swiss-tier-meta">
+                    <span>OPTION C</span>
+                    <span>SINGLE</span>
+                  </div>
+                  <h3>Packaging Kit</h3>
+                  <div class="swiss-price-line">
+                    <span class="swiss-price-val">$9.99</span>
+                    <span class="swiss-price-term">USD / 买断</span>
+                  </div>
+                  <p class="swiss-tier-desc">适用于在线商品页已成熟，重点梳理包材规格、单件辅材成本与打包标准的团队。</p>
+                  <ul class="swiss-tier-items">
+                    <li>包材规格与防损尺寸匹配表</li>
+                    <li>单件包材全项耗材成本拆分表</li>
+                    <li>实重与体积重（计泡）运费核算表</li>
+                    <li>打包作业流程卡与开箱说明卡框架</li>
+                  </ul>
+                </div>
+                <!-- TODO: 上线前请将 https://www.creem.io/product/prod_349whXgdHCN8UIzcnWJozc 替换为真实 Creem 购买链接 -->
+                <a href="https://www.creem.io/product/prod_349whXgdHCN8UIzcnWJozc" class="swiss-btn swiss-btn-outline" data-item-label="Packaging Kit ($9.99)">
+                  <span>购买 Packaging Kit</span>
+                  <span>$9.99</span>
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 购买须知 -->
+      <section id="notes" class="swiss-section" style="border-bottom: none;">
+        <div class="container swiss-12col">
+          <div class="col-meta">
+            <span class="index-num">05 / 购买须知</span>
+            <h2 class="sec-title">交付形态与适用范围说明</h2>
+            <p class="sec-note">支持无 JS 原生点击或键盘回车展开。</p>
+          </div>
+
+          <div class="col-main">
+            <div class="swiss-faq-list">
+              <details class="swiss-faq" open>
+                <summary>
+                  <span>01 — 文件格式与软件要求</span>
+                  <span class="swiss-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="swiss-faq-answer">
+                  本产品为数字下载文件（通用表格与文档模板），通过 Creem 付款后即刻交付。支持 Excel、Numbers、WPS、LibreOffice 及常规在线表格软件打开编辑，无需购买专用软件。
+                </div>
+              </details>
+
+              <details class="swiss-faq">
+                <summary>
+                  <span>02 — 单套购买与 Bundle ($13.99) 如何选择</span>
+                  <span class="swiss-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="swiss-faq-answer">
+                  非实物卖家选择 Listing Kit ($7.99) 即可；仅需优化仓库包材与运费核算可单选 Packaging Kit ($9.99)；涉及实物商品上架定价与打包发货的卖家，选择 Bundle ($13.99) 可完整获得两套内容，较分开购买少付 $3.99。
+                </div>
+              </details>
+
+              <details class="swiss-faq">
+                <summary>
+                  <span>03 — 字段可编辑性与团队复用范围</span>
+                  <span class="swiss-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="swiss-faq-answer">
+                  所有工作表均无密码锁定与复杂宏代码，公式逻辑直观透明。购买后可在自有店铺或工作室内部自由增删字段、复制多份用于不同商品线。
+                </div>
+              </details>
+
+              <details class="swiss-faq">
+                <summary>
+                  <span>04 — 数字商品购买前提醒与效用边界</span>
+                  <span class="swiss-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="swiss-faq-answer">
+                  数字文件一经下载即可完整保存，购买前请先体验页内试算或免费计算器确认符合工作习惯。本工具包仅用于规范作业流程与厘清成本结构，不对店铺销量、转化率或经营收益作任何承诺。
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-layout">
+        <div class="footer-left">
+          <strong style="color: #111111;">SELLER STANDARD WORKSHEETS — Listing Kit &amp; Packaging Kit</strong>
+          <p style="margin-top: 8px; max-width: 540px;">
+            本页面遵循零外部请求规范构建。所有表格模板旨在提供标准化核对与成本核算辅助，不包含任何虚构销量、评价或收益保证。
+          </p>
+        </div>
+        <nav class="footer-right" aria-label="页脚导航">
+          <a href="#contents">构成</a>
+          <a href="#worksheet-demo">试算</a>
+          <a href="#pricing">定价</a>
+          <!-- TODO: 上线前请将 https://pooh0801.github.io/calculator.html 替换为真实免费计算器链接 -->
+          <a href="https://pooh0801.github.io/calculator.html" data-item-label="完整版免费计算器">免费计算器</a>
+          <a href="#notes">须知</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- 同画风瑞士直角弹窗（默认原生 hidden + display:none） -->
+    <div id="swiss-modal-backdrop" class="swiss-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="swiss-modal-title" aria-hidden="true">
+      <div class="swiss-modal">
+        <span class="swiss-modal-kicker">PRE-LAUNCH PLACEHOLDER NOTICE</span>
+        <h3 id="swiss-modal-title">占位链接确认</h3>
+        <p>当前为上线前预览环境。此按钮绑定以下占位符，正式发布前请在 HTML 中替换为真实目标链接：</p>
+        <code id="swiss-modal-code" class="swiss-modal-code">href="https://www.creem.io/product/prod_7ASGHgRTccIg9uQANSHU3j"</code>
+        <div class="swiss-modal-actions">
+          <button type="button" id="swiss-modal-close" class="swiss-btn swiss-btn-black">
+            <span>关闭提示</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var ordersEl = document.getElementById('swiss-orders');
+        var baseEl = document.getElementById('swiss-base');
+        var extraEl = document.getElementById('swiss-extra');
+        var outUnit = document.getElementById('swiss-out-unit');
+        var outMonth = document.getElementById('swiss-out-month');
+        var outExtra = document.getElementById('swiss-out-extra');
+        var lblBase = document.getElementById('swiss-lbl-base');
+        var lblExtra = document.getElementById('swiss-lbl-extra');
+        var barBase = document.getElementById('swiss-bar-base');
+        var barExtra = document.getElementById('swiss-bar-extra');
+        var presetBtns = document.querySelectorAll('.swiss-preset-btn');
+
+        function parseClean(v, min, max) {
+          var n = parseFloat(v);
+          if (isNaN(n) || n < min) return min;
+          if (n > max) return max;
+          return n;
+        }
+
+        function computeWorksheet() {
+          if (!ordersEl || !baseEl || !extraEl || !outUnit || !outMonth || !outExtra) return;
+          var orders = parseClean(ordersEl.value, 0, 500000);
+          var base = parseClean(baseEl.value, 0, 50000);
+          var extra = parseClean(extraEl.value, 0, 50000);
+
+          var unit = base + extra;
+          var month = unit * orders;
+          var extraMonth = extra * orders;
+          var extraPct = unit > 0 ? (extra / unit) * 100 : 0;
+          var basePct = 100 - extraPct;
+
+          outUnit.textContent = '$' + unit.toFixed(2);
+          outMonth.textContent = '$' + month.toFixed(2);
+          outExtra.textContent = '$' + extraMonth.toFixed(2) + ' / 月';
+
+          if (lblBase && lblExtra && barBase && barExtra) {
+            lblBase.textContent = '直接外箱与运费 ' + basePct.toFixed(1) + '%';
+            lblExtra.textContent = '细碎辅材占比 ' + extraPct.toFixed(1) + '%';
+            barBase.style.width = basePct.toFixed(1) + '%';
+            barExtra.style.width = extraPct.toFixed(1) + '%';
+          }
+        }
+
+        if (ordersEl && baseEl && extraEl) {
+          [ordersEl, baseEl, extraEl].forEach(function (el) {
+            el.addEventListener('input', function () {
+              presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+              computeWorksheet();
+            });
+          });
+
+          presetBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+              btn.classList.add('is-active');
+              ordersEl.value = btn.getAttribute('data-orders') || '100';
+              baseEl.value = btn.getAttribute('data-base') || '3.60';
+              extraEl.value = btn.getAttribute('data-extra') || '0.75';
+              computeWorksheet();
+            });
+          });
+
+          computeWorksheet();
+        }
+
+        var backdrop = document.getElementById('swiss-modal-backdrop');
+        var titleEl = document.getElementById('swiss-modal-title');
+        var codeEl = document.getElementById('swiss-modal-code');
+        var closeBtn = document.getElementById('swiss-modal-close');
+        var lastFocus = null;
+
+        function openModal(label, href, trigger) {
+          if (!backdrop || !titleEl || !codeEl || !closeBtn) return;
+          lastFocus = trigger;
+          titleEl.textContent = '入口预览：' + (label || '占位链接');
+          codeEl.textContent = 'href="' + href + '"';
+          backdrop.removeAttribute('hidden');
+          backdrop.classList.add('is-open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          closeBtn.focus();
+        }
+
+        function closeModal() {
+          if (!backdrop) return;
+          backdrop.classList.remove('is-open');
+          backdrop.setAttribute('aria-hidden', 'true');
+          backdrop.setAttribute('hidden', '');
+          if (lastFocus && typeof lastFocus.focus === 'function') {
+            lastFocus.focus();
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!target || typeof target.closest !== 'function') return;
+          var link = target.closest('a[href]');
+          if (!link) return;
+          var href = link.getAttribute('href') || '';
+          if (href.indexOf('#CREEM_') === 0 || href === 'https://pooh0801.github.io/calculator.html') {
+            e.preventDefault();
+            openModal(link.getAttribute('data-item-label') || link.textContent.trim(), href, link);
+          }
+        });
+
+        if (closeBtn && backdrop) {
+          closeBtn.addEventListener('click', closeModal);
+          backdrop.addEventListener('click', function (e) {
+            if (e.target === backdrop) closeModal();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+              closeModal();
+            }
+          });
+        }
+      } catch (err) {
+        /* 渐进增强保护 */
+      }
+    })();
+  </script>
+</body>
+</html>
